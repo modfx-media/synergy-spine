@@ -11,7 +11,9 @@ import { SERVICE_CATEGORIES } from "@/lib/services-catalog";
 const CANONICAL = "https://synergyspineandnerve.com/services/";
 
 const cmsFallbackMetadata: Metadata = {
-  title: "Services | Synergy Spine & Nerve Center",
+  title: {
+    absolute: "Services | Synergy Spine & Nerve Center",
+  },
   description:
     "Chiropractic, massage, and car/truck accident care in Rio Rancho, NM. Explore every service offered at Synergy Spine and Nerve Center.",
   alternates: { canonical: CANONICAL },
