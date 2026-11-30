@@ -31,7 +31,7 @@ export async function generateMetadata({
       : "Chiropractic Health Blog | Synergy Spine & Nerve Center";
 
   return withCMSMetadata(`/blog/page/${page}`, {
-    title,
+    title: { absolute: title },
     description:
       "Educational articles on chiropractic care, spinal health, nutrition, and natural wellness from the team at Synergy Spine and Nerve Center in Rio Rancho, NM.",
     alternates: { canonical: `${SITE_ORIGIN}/blog/page/${page}/` },
