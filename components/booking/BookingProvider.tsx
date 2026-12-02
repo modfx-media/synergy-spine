@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { trackBookClick } from "@/lib/analytics";
 
 const SURVEY_ID = "zNu9bAmzcJBHx03JJxda";
 const SURVEY_SRC = `https://api.leadconnectorhq.com/widget/survey/${SURVEY_ID}`;
@@ -46,6 +47,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
     setMounted(true);
     setStep("intro");
     setIsOpen(true);
+    trackBookClick();
   }, []);
 
   const close = useCallback(() => {
