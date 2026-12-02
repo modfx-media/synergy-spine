@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
+import LeadTracker from "@/components/analytics/LeadTracker";
 import BookingProvider from "@/components/booking/BookingProvider";
 import BottomBookBar from "@/components/BottomBookBar";
 import { CMSRoute } from "@/components/cms/CMSRoute";
@@ -82,6 +83,7 @@ export default async function RootLayout({
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body suppressHydrationWarning>
         <BookingProvider>
+          <LeadTracker />
           {pathname ? (
             <CMSRoute path={normalizePath(pathname)}>{children}</CMSRoute>
           ) : (

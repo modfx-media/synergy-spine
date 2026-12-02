@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 
 import { normalizePath } from "@/lib/cms/paths"
+import { redirectProductionVercelHost } from "@/lib/vercelHostRedirect"
 
 function isPayloadPath(pathname: string): boolean {
   return (
@@ -19,6 +20,9 @@ function isPublicPage(pathname: string): boolean {
 }
 
 export function proxy(request: NextRequest) {
+  const hostRedirect = redirectProductionVercelHost(request)
+  if (hostRedirect) return hostRedirect
+
   const { pathname } = request.nextUrl
 
   if (isPublicPage(pathname) && pathname !== "/" && !pathname.endsWith("/")) {
