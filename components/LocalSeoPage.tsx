@@ -9,6 +9,7 @@ import { SITE_ORIGIN } from "@/lib/site";
 import { CITIES } from "@/lib/programmatic/cities";
 import { SERVICES } from "@/lib/programmatic/services";
 import { buildEnrichedCopy } from "@/lib/programmatic/enrich";
+import { getCityHubCopy, withHubStory } from "@/lib/programmatic/page-copy";
 const PHONE_DISPLAY = "(505) 891-2280";
 const PHONE_HREF = "tel:+15058912280";
 
@@ -122,10 +123,21 @@ export default function LocalSeoPage({
   const pageUrl = `${SITE_ORIGIN}/${slug}/`;
   const cityRecord = CITIES.find((c) => c.name === cityName);
   const chiroService = SERVICES.find((s) => s.slug === "chiropractor");
-  const localStory =
+  // Hand-written body copy for hubs that have it (lib/programmatic/page-copy).
+  // Layout, headings, links and metadata stay exactly as they are.
+  const hubCopy = getCityHubCopy(slug);
+  const localStory = withHubStory(
     cityRecord && chiroService
       ? buildEnrichedCopy(chiroService, cityRecord)
-      : null;
+      : null,
+    hubCopy
+  );
+  const intro = hubCopy?.intro ?? introParagraph;
+  const focusPoints = hubCopy?.focusPoints ?? FOCUS_POINTS;
+  const conditions = hubCopy?.conditions ?? CONDITIONS;
+  const techniques = hubCopy?.techniques ?? TECHNIQUES;
+  const visitSteps = hubCopy?.visitSteps ?? VISIT_STEPS;
+  const benefits = hubCopy?.benefits ?? BENEFITS;
   const citySlug = cityRecord?.slug;
 
   const localBusinessSchema = {
@@ -235,7 +247,7 @@ export default function LocalSeoPage({
             </Reveal>
             <Reveal delay={220}>
               <p className="mt-5 max-w-3xl text-white/80 text-base md:text-lg leading-relaxed">
-                {introParagraph}
+                {intro}
               </p>
             </Reveal>
             <Reveal
@@ -302,20 +314,24 @@ export default function LocalSeoPage({
                     <span className="italic text-brand-blue">and Nerve</span>?
                   </h2>
                   <p className="mt-5 text-brand-text leading-relaxed">
-                    Our approach centers on identifying misalignments in the
-                    spine that interfere with nerve function. These
-                    misalignments, often called subluxations, can lead to
-                    various health issues by disrupting communication between
-                    the brain and body. By correcting these imbalances, we
-                    help improve mobility, reduce pain, and support overall
-                    well-being.
+                    {hubCopy?.whyChoose ?? (
+                      <>
+                      Our approach centers on identifying misalignments in the
+                      spine that interfere with nerve function. These
+                      misalignments, often called subluxations, can lead to
+                      various health issues by disrupting communication between
+                      the brain and body. By correcting these imbalances, we
+                      help improve mobility, reduce pain, and support overall
+                      well-being.
+                      </>
+                    )}
                   </p>
                 </div>
               </Reveal>
 
               <Reveal delay={150}>
                 <ul className="space-y-3">
-                  {FOCUS_POINTS.map((p, i) => (
+                  {focusPoints.map((p, i) => (
                     <li
                       key={p}
                       className="flex items-start gap-3 rounded-2xl bg-brand-bg ring-1 ring-black/5 px-5 py-4"
@@ -428,14 +444,18 @@ export default function LocalSeoPage({
                   treated.
                 </h2>
                 <p className="mt-4 text-brand-text">
-                  Chiropractic care at Synergy Spine and Nerve in {cityName}{" "}
-                  has helped many individuals relieve discomfort related to:
+                  {hubCopy?.conditionsLead ?? (
+                    <>
+                    Chiropractic care at Synergy Spine and Nerve in {cityName}{" "}
+                    has helped many individuals relieve discomfort related to:
+                    </>
+                  )}
                 </p>
               </div>
             </Reveal>
 
             <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CONDITIONS.map((c, i) => (
+              {conditions.map((c, i) => (
                 <Reveal as="li" key={c} delay={(i % 4) * 60}>
                   <div className="h-full bg-white rounded-2xl ring-1 ring-black/5 px-5 py-4 shadow-[0_2px_10px_rgba(13,35,64,0.04)] flex items-start gap-3 hover:shadow-[0_30px_60px_-20px_rgba(13,35,64,0.18)] hover:-translate-y-0.5 transition-all duration-500">
                     <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue text-white">
@@ -462,9 +482,13 @@ export default function LocalSeoPage({
 
             <Reveal delay={300}>
               <p className="mt-10 text-center text-brand-textLight max-w-2xl mx-auto">
-                Whether you are managing chronic pain or recovering from an
-                injury, our team will develop a care plan aimed at improving
-                your quality of life.
+                {hubCopy?.conditionsClose ?? (
+                  <>
+                  Whether you are managing chronic pain or recovering from an
+                  injury, our team will develop a care plan aimed at improving
+                  your quality of life.
+                  </>
+                )}
               </p>
             </Reveal>
           </div>
@@ -480,14 +504,18 @@ export default function LocalSeoPage({
                   <span className="italic text-brand-blue">techniques</span>.
                 </h2>
                 <p className="mt-4 text-brand-text">
-                  Our chiropractors utilize a range of methods designed to
-                  gently restore alignment and promote healing.
+                  {hubCopy?.techniquesLead ?? (
+                    <>
+                    Our chiropractors utilize a range of methods designed to
+                    gently restore alignment and promote healing.
+                    </>
+                  )}
                 </p>
               </div>
             </Reveal>
 
             <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {TECHNIQUES.map((t, i) => (
+              {techniques.map((t, i) => (
                 <Reveal as="li" key={t.title} delay={i * 80}>
                   <article className="group h-full bg-white rounded-3xl ring-1 ring-black/5 p-6 shadow-[0_2px_10px_rgba(13,35,64,0.04)] hover:shadow-[0_30px_60px_-20px_rgba(13,35,64,0.2)] hover:-translate-y-1 transition-all duration-500 overflow-hidden relative">
                     <span
@@ -513,9 +541,13 @@ export default function LocalSeoPage({
 
             <Reveal delay={400}>
               <p className="mt-10 text-center text-brand-textLight max-w-2xl mx-auto">
-                Each treatment plan is based on a thorough examination and
-                takes your lifestyle into account to achieve the best
-                possible outcomes.
+                {hubCopy?.techniquesClose ?? (
+                  <>
+                  Each treatment plan is based on a thorough examination and
+                  takes your lifestyle into account to achieve the best
+                  possible outcomes.
+                  </>
+                )}
               </p>
             </Reveal>
           </div>
@@ -545,13 +577,17 @@ export default function LocalSeoPage({
                       <span className="italic text-brand-gold">visit</span>.
                     </h2>
                     <p className="mt-4 text-white/90 leading-relaxed">
-                      Your first appointment begins with a detailed
-                      consultation to understand your health history and
-                      current concerns.
+                      {hubCopy?.visitLead ?? (
+                        <>
+                        Your first appointment begins with a detailed
+                        consultation to understand your health history and
+                        current concerns.
+                        </>
+                      )}
                     </p>
                   </div>
                   <ul className="space-y-3">
-                    {VISIT_STEPS.map((s, i) => (
+                    {visitSteps.map((s, i) => (
                       <li
                         key={s}
                         className="flex items-start gap-3 rounded-2xl bg-white/10 ring-1 ring-white/15 px-5 py-3"
@@ -567,10 +603,14 @@ export default function LocalSeoPage({
                   </ul>
                 </div>
                 <p className="relative mt-6 text-white/85 leading-relaxed">
-                  Following the evaluation, the chiropractor will explain
-                  findings and discuss a treatment plan tailored to your
-                  needs. We will answer all questions to ensure you feel
-                  comfortable and informed about your care.
+                  {hubCopy?.visitClose ?? (
+                    <>
+                    Following the evaluation, the chiropractor will explain
+                    findings and discuss a treatment plan tailored to your
+                    needs. We will answer all questions to ensure you feel
+                    comfortable and informed about your care.
+                    </>
+                  )}
                 </p>
               </div>
             </Reveal>
@@ -597,13 +637,17 @@ export default function LocalSeoPage({
                   .
                 </h2>
                 <p className="mt-4 text-brand-text">
-                  Patients often notice benefits such as:
+                  {hubCopy?.benefitsLead ?? (
+                    <>
+                    Patients often notice benefits such as:
+                    </>
+                  )}
                 </p>
               </div>
             </Reveal>
 
             <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {BENEFITS.map((b, i) => (
+              {benefits.map((b, i) => (
                 <Reveal as="li" key={b} delay={(i % 3) * 80}>
                   <div className="h-full bg-white rounded-2xl ring-1 ring-black/5 px-5 py-4 shadow-[0_2px_10px_rgba(13,35,64,0.04)] flex items-start gap-3 hover:shadow-[0_30px_60px_-20px_rgba(13,35,64,0.18)] hover:-translate-y-0.5 transition-all duration-500">
                     <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-navyDark text-xs font-bold">
@@ -619,9 +663,13 @@ export default function LocalSeoPage({
 
             <Reveal delay={400}>
               <p className="mt-10 text-center text-brand-textLight max-w-2xl mx-auto">
-                Chiropractic care at Synergy Spine and Nerve promotes more
-                than just symptom relief, it supports your body&apos;s
-                overall health and resilience.
+                {hubCopy?.benefitsClose ?? (
+                  <>
+                  Chiropractic care at Synergy Spine and Nerve promotes more
+                  than just symptom relief, it supports your body&apos;s
+                  overall health and resilience.
+                  </>
+                )}
               </p>
             </Reveal>
           </div>
@@ -725,11 +773,15 @@ export default function LocalSeoPage({
                 ?
               </h2>
               <p className="mt-4 text-white/80 max-w-2xl mx-auto">
-                Your body has an amazing ability to heal and function
-                optimally when the nervous system is free of interference.
-                At Synergy Spine and Nerve, our goal is to help you regain
-                comfort and vitality through expert chiropractic care
-                tailored to {cityName} residents.
+                {hubCopy?.cta ?? (
+                  <>
+                  Your body has an amazing ability to heal and function
+                  optimally when the nervous system is free of interference.
+                  At Synergy Spine and Nerve, our goal is to help you regain
+                  comfort and vitality through expert chiropractic care
+                  tailored to {cityName} residents.
+                  </>
+                )}
               </p>
             </Reveal>
             <Reveal

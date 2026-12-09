@@ -17,6 +17,12 @@ import {
   type CityCopy,
 } from "@/lib/programmatic/cities";
 import { buildEnrichedCopy } from "@/lib/programmatic/enrich";
+import {
+  getServicePageCopy,
+  withCityCopy,
+  withEnrichedCopy,
+  withServiceCopy,
+} from "@/lib/programmatic/page-copy";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 import PhoneLeadLink from "@/components/analytics/PhoneLeadLink";
@@ -155,8 +161,15 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
     return <RenderRoutedContent doc={routed.doc} />;
   }
 
-  const { service, city } = parsed;
-  const enriched = buildEnrichedCopy(service, city);
+  // Hand-written body copy for pages that have it (lib/programmatic/page-copy).
+  // Layout, headings, links and metadata stay exactly as they are.
+  const pageCopy = getServicePageCopy(programmaticSlug);
+  const service = withServiceCopy(parsed.service, pageCopy);
+  const city = withCityCopy(parsed.city, pageCopy);
+  const enriched = withEnrichedCopy(
+    buildEnrichedCopy(parsed.service, parsed.city),
+    pageCopy
+  );
   const h1 = fillCity(service.h1Template, city.name);
   const intro = enriched.intro;
   const faqs = [...service.faqs, ...enriched.extraFaqs];
@@ -643,12 +656,16 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                 About our {city.name}, NM patients
               </h2>
               <p className="mt-5 text-base md:text-lg text-brand-textLight leading-relaxed">
-                {city.blurb} We see {city.name} families from across the
-                community, including residents near{" "}
-                {city.neighborhoods.slice(0, 3).join(", ")}. Patients tell us
-                they appreciate that we explain the why before the what, and
-                that we&apos;re upfront if chiropractic care isn&apos;t the right tool
-                for what they&apos;re dealing with.
+                {pageCopy?.about ?? (
+                  <>
+                  {city.blurb} We see {city.name} families from across the
+                  community, including residents near{" "}
+                  {city.neighborhoods.slice(0, 3).join(", ")}. Patients tell us
+                  they appreciate that we explain the why before the what, and
+                  that we&apos;re upfront if chiropractic care isn&apos;t the right tool
+                  for what they&apos;re dealing with.
+                  </>
+                )}
               </p>
             </Reveal>
 
@@ -858,10 +875,14 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-5 text-white/85 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-                Synergy Spine and Nerve Center has served {city.name} and the
-                Rio Rancho metro for over 20 years. Schedule your first visit
-                online, or call us, we&apos;ll tell you straight whether we&apos;re the
-                right fit for what you&apos;re going through.
+                {pageCopy?.cta ?? (
+                  <>
+                  Synergy Spine and Nerve Center has served {city.name} and the
+                  Rio Rancho metro for over 20 years. Schedule your first visit
+                  online, or call us, we&apos;ll tell you straight whether we&apos;re the
+                  right fit for what you&apos;re going through.
+                  </>
+                )}
               </p>
             </Reveal>
             <Reveal delay={220}>
