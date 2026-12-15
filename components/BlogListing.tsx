@@ -190,7 +190,6 @@ function PostCard({ post }: { post: BlogPost }) {
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-text">{post.excerpt}</p>
         <div className="mt-6 flex items-center justify-between text-[12px] text-brand-textLight">
-          <time dateTime={post.isoDate}>{post.date}</time>
           <span className="font-semibold text-brand-blue group-hover:translate-x-1 transition">
             Read more →
           </span>

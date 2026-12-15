@@ -106,8 +106,6 @@ export default async function LatestBlogSection() {
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-7">
                   <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-textLight">
-                    <time dateTime={post.isoDate}>{post.date}</time>
-                    <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                   </div>
                   <h3 className="section-title mt-4 text-xl md:text-[1.35rem] font-semibold leading-snug text-brand-navyDark group-hover:text-brand-blue transition-colors">

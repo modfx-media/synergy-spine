@@ -160,8 +160,6 @@ export default async function BlogPostPage({
                 {heading}
               </h1>
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/80">
-                <time dateTime={post.isoDate}>{post.date}</time>
-                <span className="h-1 w-1 rounded-full bg-white/40" />
                 <span>{post.readTime}</span>
                 <span className="h-1 w-1 rounded-full bg-white/40" />
                 <span>By {author}</span>
@@ -269,12 +267,6 @@ export default async function BlogPostPage({
                           <h4 className="mt-1 text-sm font-semibold leading-snug text-brand-navyDark group-hover:text-brand-blue transition">
                             {r.title}
                           </h4>
-                          <time
-                            dateTime={r.isoDate}
-                            className="mt-1 block text-[11px] text-brand-textLight"
-                          >
-                            {r.date}
-                          </time>
                         </Link>
                       </li>
                     ))}
