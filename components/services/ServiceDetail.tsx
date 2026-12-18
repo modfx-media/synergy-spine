@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import Reveal from "@/components/Reveal";
 import BookTrigger from "@/components/booking/BookTrigger";
+import ServiceExpandedCopy from "@/components/services/ServiceExpandedCopy";
+import { EXPANDED_SERVICE_COPY } from "@/lib/services-expanded-copy";
 import type { ServiceCategory, ServiceItem } from "@/lib/services-catalog";
 
 const PHONE_DISPLAY = "(505) 891-2280";
@@ -182,6 +184,10 @@ export default function ServiceDetail({ category, item }: Props) {
             </Reveal>
           </div>
         </section>
+
+        {category.slug === "chiropractic" && EXPANDED_SERVICE_COPY[item.slug] && (
+          <ServiceExpandedCopy copy={EXPANDED_SERVICE_COPY[item.slug]} />
+        )}
 
         {/* SIBLINGS */}
         {siblings.length > 0 && (
