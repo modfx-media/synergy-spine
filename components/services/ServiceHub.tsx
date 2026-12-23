@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Reveal from "@/components/Reveal";
 import BookTrigger from "@/components/booking/BookTrigger";
 import type { ServiceCategory } from "@/lib/services-catalog";
+import EnrichmentSections from "@/components/EnrichmentSections";
 
 const PHONE_DISPLAY = "(505) 891-2280";
 const PHONE_HREF = "tel:+15058912280";
@@ -182,6 +183,7 @@ export default function ServiceHub({ category }: Props) {
             </Reveal>
           </div>
         </section>
+        <EnrichmentSections path={`/services/${category.slug}/`} />
       </main>
       <Footer />
     </>
