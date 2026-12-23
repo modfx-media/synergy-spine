@@ -10,6 +10,7 @@ import { CITIES } from "@/lib/programmatic/cities";
 import { SERVICES } from "@/lib/programmatic/services";
 import { buildEnrichedCopy } from "@/lib/programmatic/enrich";
 import { getCityHubCopy, withHubStory } from "@/lib/programmatic/page-copy";
+import EnrichmentSections from "@/components/EnrichmentSections";
 const PHONE_DISPLAY = "(505) 891-2280";
 const PHONE_HREF = "tel:+15058912280";
 
@@ -817,6 +818,7 @@ export default function LocalSeoPage({
             </Reveal>
           </div>
         </section>
+        <EnrichmentSections path={`/${slug}/`} />
       </main>
 
       <Footer />

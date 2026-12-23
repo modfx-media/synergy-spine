@@ -38,6 +38,7 @@ import {
   SITE_ORIGIN,
   STREET_ADDRESS,
 } from "@/lib/site";
+import EnrichmentSections from "@/components/EnrichmentSections";
 const PHONE_HREF = `tel:${PHONE_TEL}`;
 
 // Slugs that already exist as static folders, skip these to avoid route collisions.
@@ -902,6 +903,7 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
             </Reveal>
           </div>
         </section>
+        <EnrichmentSections path={`/${programmaticSlug}/`} />
       </main>
 
       <Footer />

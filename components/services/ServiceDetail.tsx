@@ -8,6 +8,7 @@ import BookTrigger from "@/components/booking/BookTrigger";
 import ServiceExpandedCopy from "@/components/services/ServiceExpandedCopy";
 import { EXPANDED_SERVICE_COPY } from "@/lib/services-expanded-copy";
 import type { ServiceCategory, ServiceItem } from "@/lib/services-catalog";
+import EnrichmentSections from "@/components/EnrichmentSections";
 
 const PHONE_DISPLAY = "(505) 891-2280";
 const PHONE_HREF = "tel:+15058912280";
@@ -279,6 +280,7 @@ export default function ServiceDetail({ category, item }: Props) {
             </Reveal>
           </div>
         </section>
+        <EnrichmentSections path={`/services/${category.slug}/${item.slug}/`} />
       </main>
       <Footer />
     </>
