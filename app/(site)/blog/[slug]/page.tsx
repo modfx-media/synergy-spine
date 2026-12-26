@@ -19,6 +19,7 @@ import { getPublishedBlogPost } from "@/lib/ranked/posts";
 import { relatedFromPosts, toBlogPost } from "@/lib/ranked/ui";
 
 import BookTrigger from "@/components/booking/BookTrigger";
+import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { getCMSBlogPost, getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { cmsConfigured } from "@/lib/cms/queries";
@@ -307,13 +308,14 @@ export default async function BlogPostPage({
 
         {/* BACK TO BLOG */}
         <section className="bg-white py-12">
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-6xl px-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/blog/"
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy transition"
             >
               ← Back to all articles
             </Link>
+            <GoogleFavoritesButton theme="light" className="sm:shrink-0 opacity-90" />
           </div>
         </section>
       </main>

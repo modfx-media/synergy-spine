@@ -125,6 +125,11 @@ export default async function RootLayout({
         src="https://api.knock-knockapp.com/widget/widget.js"
         strategy="lazyOnload"
       />
+      <Script
+        id="google-swg-publisher"
+        src="https://news.google.com/swg/js/v1/publisher.js"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
