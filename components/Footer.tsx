@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 
 const PHONE_DISPLAY = "(505) 891-2280";
 const PHONE_TEL = "+15058912280";
@@ -127,7 +128,8 @@ export default function Footer() {
             <p>
               &copy; {year} Synergy Spine and Nerve Center. All rights reserved.
             </p>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <GoogleFavoritesButton theme="light" className="opacity-90" />
               <Link href="/sitemap/" className="hover:text-brand-blue transition-colors">
                 Sitemap
               </Link>
