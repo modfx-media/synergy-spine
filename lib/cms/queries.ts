@@ -1,4 +1,4 @@
-import { getPayload, type Payload } from "payload"
+import { getPayload, type Payload, type Where } from "payload"
 
 import config from "@/payload.config"
 import { normalizePath } from "@/lib/cms/paths"
@@ -51,7 +51,9 @@ export async function queryRoutedContentByPath(
 ): Promise<RoutedContent | null> {
   const payload = await getCMS()
   const normalized = normalizePath(path)
-  const where = { path: { equals: normalized } }
+  const where: Where = draft
+    ? { path: { equals: normalized } }
+    : { path: { equals: normalized }, _status: { equals: "published" } }
 
   for (const collection of ["pages", "posts"] as const) {
     const result = await payload.find({
