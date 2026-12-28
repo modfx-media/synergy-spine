@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -58,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/triune-of-care", cmsFallbackMetadata);
 }
 
-export default function TriuneOfCarePage() {
+function TriuneOfCarePageContent() {
   return (
     <>
       <Header />
@@ -343,5 +344,15 @@ export default function TriuneOfCarePage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function TriuneOfCarePage() {
+  return (
+    <CMSRoute path="/triune-of-care">
+      <TriuneOfCarePageContent />
+    </CMSRoute>
   );
 }

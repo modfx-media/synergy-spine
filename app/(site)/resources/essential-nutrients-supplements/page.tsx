@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -10,7 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const CANONICAL =
   "https://synergyspineandnerve.com/resources/essential-nutrients-supplements/";
 const HERO_IMAGE = "/resources/essential-nutrients.jpg";
@@ -71,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/essential-nutrients-supplements", cmsFallbackMetadata);
 }
 
-export default function EssentialNutrientsSupplementsPage() {
+function EssentialNutrientsSupplementsPageContent() {
   return (
     <>
       <Header />
@@ -421,5 +422,13 @@ export default function EssentialNutrientsSupplementsPage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function EssentialNutrientsSupplementsPage() {
+  return (
+    <CMSRoute path="/resources/essential-nutrients-supplements">
+      <EssentialNutrientsSupplementsPageContent />
+    </CMSRoute>
   );
 }

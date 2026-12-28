@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,7 +27,7 @@ import { cmsConfigured } from "@/lib/cms/queries";
 import { withCMS } from "@/lib/cms/safe";
 import { SITE_ORIGIN } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -73,7 +74,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogPostPage({
+async function BlogPostPageContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -329,5 +330,14 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export default async function BlogPostPage(props: Parameters<typeof BlogPostPageContent>[0]) {
+  const { slug } = await props.params;
+  return (
+    <CMSRoute path={`/blog/${slug}`}>
+      <BlogPostPageContent {...props} />
+    </CMSRoute>
   );
 }

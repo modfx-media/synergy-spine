@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const CANONICAL =
   "https://synergyspineandnerve.com/resources/all-about-spinal-hygiene/";
 
@@ -102,7 +103,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/all-about-spinal-hygiene", cmsFallbackMetadata);
 }
 
-export default function AllAboutSpinalHygienePage() {
+function AllAboutSpinalHygienePageContent() {
   return (
     <>
       <Header />
@@ -432,5 +433,13 @@ export default function AllAboutSpinalHygienePage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function AllAboutSpinalHygienePage() {
+  return (
+    <CMSRoute path="/resources/all-about-spinal-hygiene">
+      <AllAboutSpinalHygienePageContent />
+    </CMSRoute>
   );
 }

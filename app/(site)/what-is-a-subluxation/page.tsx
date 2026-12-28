@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -133,7 +134,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/what-is-a-subluxation", cmsFallbackMetadata);
 }
 
-export default function WhatIsASubluxationPage() {
+function WhatIsASubluxationPageContent() {
   return (
     <>
       <Header />
@@ -567,5 +568,15 @@ export default function WhatIsASubluxationPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function WhatIsASubluxationPage() {
+  return (
+    <CMSRoute path="/what-is-a-subluxation">
+      <WhatIsASubluxationPageContent />
+    </CMSRoute>
   );
 }

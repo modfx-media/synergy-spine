@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Script from "next/script";
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/booking", cmsFallbackMetadata);
 }
 
-export default function BookingPage() {
+function BookingPageContent() {
   return (
     <>
       <Header />
@@ -175,5 +176,15 @@ export default function BookingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function BookingPage() {
+  return (
+    <CMSRoute path="/booking">
+      <BookingPageContent />
+    </CMSRoute>
   );
 }

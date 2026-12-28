@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import Reveal from "@/components/Reveal";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const CANONICAL =
   "https://synergyspineandnerve.com/resources/all-about-nutrition/";
 
@@ -97,7 +98,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/all-about-nutrition", cmsFallbackMetadata);
 }
 
-export default function AllAboutNutritionPage() {
+function AllAboutNutritionPageContent() {
   return (
     <>
       <Header />
@@ -418,5 +419,13 @@ export default function AllAboutNutritionPage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function AllAboutNutritionPage() {
+  return (
+    <CMSRoute path="/resources/all-about-nutrition">
+      <AllAboutNutritionPageContent />
+    </CMSRoute>
   );
 }

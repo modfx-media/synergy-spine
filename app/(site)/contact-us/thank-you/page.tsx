@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/contact-us/thank-you", cmsFallbackMetadata);
 }
 
-export default function ContactThankYouPage() {
+function ContactThankYouPageContent() {
   return (
     <>
       <Header />
@@ -52,5 +53,15 @@ export default function ContactThankYouPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ContactThankYouPage() {
+  return (
+    <CMSRoute path="/contact-us/thank-you">
+      <ContactThankYouPageContent />
+    </CMSRoute>
   );
 }

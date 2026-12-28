@@ -282,14 +282,13 @@ const LAYOUT_TWITTER = {
 }
 
 test("published meta.title is the absolute document title and is not branded or truncated", () => {
-  const layout = readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../app/(site)/layout.tsx"),
-    "utf8",
-  )
-  assert.match(layout, new RegExp(TITLE_TEMPLATE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
-  assert.match(layout, /applyPublishedTwitterTitle/)
-  assert.match(layout, /summary_large_image/)
-  assert.match(layout, /dJ3k9kDSyULRLNB670eeUVggenhGH3OTvaZLABGgPAw/)
+  const testDir = path.dirname(fileURLToPath(import.meta.url))
+  const siteMetadata = readFileSync(path.resolve(testDir, "../site-metadata.ts"), "utf8")
+  const cmsMetadata = readFileSync(path.resolve(testDir, "metadata.ts"), "utf8")
+  assert.match(siteMetadata, new RegExp(TITLE_TEMPLATE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+  assert.match(cmsMetadata, /applyPublishedTwitterTitle/)
+  assert.match(siteMetadata, /summary_large_image/)
+  assert.match(siteMetadata, /dJ3k9kDSyULRLNB670eeUVggenhGH3OTvaZLABGgPAw/)
 
   const triune = "The Triune of Care | Our Three-Pillar Healing Method"
   const published = mergeCmsMetadata(TESTIMONIALS, {
@@ -656,4 +655,13 @@ test("pages and posts both revalidate on publish and delete", () => {
   const route = readFileSync(path.join(root, "components/cms/CMSRoute.tsx"), "utf8")
   assert.match(route, /selectRoutedBody/)
   assert.doesNotMatch(route, /if \(!routed\) return children/)
+})
+
+test("publish, delete and global saves bust the shared cms cache tag", () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const hooks = readFileSync(path.join(root, "collections/hooks.ts"), "utf8")
+  assert.match(hooks, /revalidateTag\(CMS_CACHE_TAG, "max"\)/)
+  assert.match(hooks, /revalidatePath\("\/", "layout"\)/)
+  const globals = readFileSync(path.join(root, "globals/index.ts"), "utf8")
+  assert.equal(globals.match(/afterChange: \[revalidateGlobal\]/g)?.length, 3)
 })

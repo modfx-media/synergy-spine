@@ -1,11 +1,11 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { BlogListing } from "@/components/BlogListing";
 import { getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { SITE_ORIGIN } from "@/lib/site";
 
-export const revalidate = 300;
-
+export const revalidate = 3600;
 const cmsFallbackMetadata: Metadata = {
   title: {
     absolute: "Chiropractic Health Blog | Synergy Spine & Nerve Center",
@@ -26,7 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/blog", cmsFallbackMetadata);
 }
 
-export default async function BlogIndexPage() {
+async function BlogIndexPageContent() {
   const posts = await getSiteBlogPosts();
   return <BlogListing page={1} posts={posts} />;
+}
+
+export default function BlogIndexPage() {
+  return (
+    <CMSRoute path="/blog">
+      <BlogIndexPageContent />
+    </CMSRoute>
+  );
 }

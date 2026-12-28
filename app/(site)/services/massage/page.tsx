@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import ServiceHub from "@/components/services/ServiceHub";
@@ -25,6 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/services/massage", cmsFallbackMetadata);
 }
 
-export default function MassageHubPage() {
+function MassageHubPageContent() {
   return <ServiceHub category={category} />;
+}
+
+export const revalidate = 3600;
+
+export default function MassageHubPage() {
+  return (
+    <CMSRoute path="/services/massage">
+      <MassageHubPageContent />
+    </CMSRoute>
+  );
 }

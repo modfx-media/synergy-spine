@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetail from "@/components/services/ServiceDetail";
@@ -39,7 +40,7 @@ export async function generateMetadata(
   });
 }
 
-export default async function ChiropracticServicePage(
+async function ChiropracticServicePageContent(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
@@ -47,4 +48,15 @@ export default async function ChiropracticServicePage(
   if (!item) notFound();
   const category = CATEGORY_BY_SLUG[CATEGORY_SLUG];
   return <ServiceDetail category={category} item={item} />;
+}
+
+export const revalidate = 3600;
+
+export default async function ChiropracticServicePage(props: Parameters<typeof ChiropracticServicePageContent>[0]) {
+  const { slug } = await props.params;
+  return (
+    <CMSRoute path={`/services/chiropractic/${slug}`}>
+      <ChiropracticServicePageContent {...props} />
+    </CMSRoute>
+  );
 }

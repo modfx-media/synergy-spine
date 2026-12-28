@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Script from "next/script";
@@ -38,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/card-payment", cmsFallbackMetadata);
 }
 
-export default function CardPaymentPage() {
+function CardPaymentPageContent() {
   return (
     <>
       <Header />
@@ -78,5 +79,15 @@ export default function CardPaymentPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function CardPaymentPage() {
+  return (
+    <CMSRoute path="/card-payment">
+      <CardPaymentPageContent />
+    </CMSRoute>
   );
 }

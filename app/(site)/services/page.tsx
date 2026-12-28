@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -52,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/services", cmsFallbackMetadata);
 }
 
-export default function ServicesIndexPage() {
+function ServicesIndexPageContent() {
   return (
     <>
       <Header />
@@ -218,5 +219,15 @@ export default function ServicesIndexPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ServicesIndexPage() {
+  return (
+    <CMSRoute path="/services">
+      <ServicesIndexPageContent />
+    </CMSRoute>
   );
 }

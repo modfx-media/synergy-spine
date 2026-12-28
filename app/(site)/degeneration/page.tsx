@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -125,7 +126,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/degeneration", cmsFallbackMetadata);
 }
 
-export default function DegenerationPage() {
+function DegenerationPageContent() {
   return (
     <>
       <Header />
@@ -506,5 +507,15 @@ export default function DegenerationPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function DegenerationPage() {
+  return (
+    <CMSRoute path="/degeneration">
+      <DegenerationPageContent />
+    </CMSRoute>
   );
 }

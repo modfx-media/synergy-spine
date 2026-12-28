@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function CategoryPage({
+async function CategoryPageContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -228,5 +229,14 @@ function PostCard({ post }: { post: BlogPost }) {
         </div>
       </div>
     </article>
+  );
+}
+
+export default async function CategoryPage(props: Parameters<typeof CategoryPageContent>[0]) {
+  const { slug } = await props.params;
+  return (
+    <CMSRoute path={`/category/${slug}`}>
+      <CategoryPageContent {...props} />
+    </CMSRoute>
   );
 }

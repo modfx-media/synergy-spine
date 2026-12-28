@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -163,7 +164,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/helpful-stretches", cmsFallbackMetadata);
 }
 
-export default function HelpfulStretchesPage() {
+function HelpfulStretchesPageContent() {
   return (
     <>
       <Header />
@@ -329,5 +330,15 @@ export default function HelpfulStretchesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function HelpfulStretchesPage() {
+  return (
+    <CMSRoute path="/helpful-stretches">
+      <HelpfulStretchesPageContent />
+    </CMSRoute>
   );
 }

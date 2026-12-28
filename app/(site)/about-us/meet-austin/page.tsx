@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -143,7 +144,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/about-us/meet-austin", cmsFallbackMetadata);
 }
 
-export default function MeetAustinPage() {
+function MeetAustinPageContent() {
   return (
     <>
       <script
@@ -622,5 +623,15 @@ export default function MeetAustinPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function MeetAustinPage() {
+  return (
+    <CMSRoute path="/about-us/meet-austin">
+      <MeetAustinPageContent />
+    </CMSRoute>
   );
 }

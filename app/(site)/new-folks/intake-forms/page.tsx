@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -81,7 +82,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/new-folks/intake-forms", cmsFallbackMetadata);
 }
 
-export default function IntakeFormsPage() {
+function IntakeFormsPageContent() {
   return (
     <>
       <Header />
@@ -374,5 +375,15 @@ export default function IntakeFormsPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function IntakeFormsPage() {
+  return (
+    <CMSRoute path="/new-folks/intake-forms">
+      <IntakeFormsPageContent />
+    </CMSRoute>
   );
 }

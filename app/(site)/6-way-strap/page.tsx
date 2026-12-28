@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/6-way-strap", cmsFallbackMetadata);
 }
 
-export default function SixWayStrapPage() {
+function SixWayStrapPageContent() {
   return (
     <VideoPage
       title="6-Way Strap"
@@ -57,5 +58,15 @@ export default function SixWayStrapPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function SixWayStrapPage() {
+  return (
+    <CMSRoute path="/6-way-strap">
+      <SixWayStrapPageContent />
+    </CMSRoute>
   );
 }

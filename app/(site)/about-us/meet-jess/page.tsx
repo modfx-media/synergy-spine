@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/about-us/meet-jess", cmsFallbackMetadata);
 }
 
-export default function MeetJessPage() {
+function MeetJessPageContent() {
   return (
     <>
       <script
@@ -192,5 +193,15 @@ export default function MeetJessPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function MeetJessPage() {
+  return (
+    <CMSRoute path="/about-us/meet-jess">
+      <MeetJessPageContent />
+    </CMSRoute>
   );
 }

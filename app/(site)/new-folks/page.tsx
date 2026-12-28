@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -84,7 +85,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/new-folks", cmsFallbackMetadata);
 }
 
-export default function NewFolksPage() {
+function NewFolksPageContent() {
   return (
     <>
       <Header />
@@ -416,5 +417,15 @@ export default function NewFolksPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function NewFolksPage() {
+  return (
+    <CMSRoute path="/new-folks">
+      <NewFolksPageContent />
+    </CMSRoute>
   );
 }

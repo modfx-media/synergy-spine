@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -88,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/services/car-truck-accident-care", cmsFallbackMetadata);
 }
 
-export default function CarTruckAccidentCarePage() {
+function CarTruckAccidentCarePageContent() {
   return (
     <>
       <Header />
@@ -347,5 +348,15 @@ export default function CarTruckAccidentCarePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function CarTruckAccidentCarePage() {
+  return (
+    <CMSRoute path="/services/car-truck-accident-care">
+      <CarTruckAccidentCarePageContent />
+    </CMSRoute>
   );
 }

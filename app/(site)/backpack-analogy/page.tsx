@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/backpack-analogy", cmsFallbackMetadata);
 }
 
-export default function BackpackAnalogyPage() {
+function BackpackAnalogyPageContent() {
   return (
     <VideoPage
       title="Backpack Analogy"
@@ -57,5 +58,15 @@ export default function BackpackAnalogyPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function BackpackAnalogyPage() {
+  return (
+    <CMSRoute path="/backpack-analogy">
+      <BackpackAnalogyPageContent />
+    </CMSRoute>
   );
 }

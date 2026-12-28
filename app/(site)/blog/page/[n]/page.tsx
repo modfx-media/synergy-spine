@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogListing, POSTS_PER_PAGE } from "@/components/BlogListing";
@@ -5,7 +6,7 @@ import { getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { SITE_ORIGIN } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -45,7 +46,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogPaginatedPage({
+async function BlogPaginatedPageContent({
   params,
 }: {
   params: Promise<{ n: string }>;
@@ -58,4 +59,13 @@ export default async function BlogPaginatedPage({
     notFound();
   }
   return <BlogListing page={page} posts={posts} />;
+}
+
+export default async function BlogPaginatedPage(props: Parameters<typeof BlogPaginatedPageContent>[0]) {
+  const { n } = await props.params;
+  return (
+    <CMSRoute path={`/blog/page/${n}`}>
+      <BlogPaginatedPageContent {...props} />
+    </CMSRoute>
+  );
 }

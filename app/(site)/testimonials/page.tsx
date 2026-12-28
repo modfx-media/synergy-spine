@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Header from "@/components/Header";
@@ -87,7 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/testimonials", cmsFallbackMetadata);
 }
 
-export default async function TestimonialsPage() {
+async function TestimonialsPageContent() {
   const { reviews, meta } = await getDisplayedGoogleReviews();
   const visibleReviews = reviews.filter(isFiveStarReview);
 
@@ -441,5 +442,15 @@ export default async function TestimonialsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function TestimonialsPage() {
+  return (
+    <CMSRoute path="/testimonials">
+      <TestimonialsPageContent />
+    </CMSRoute>
   );
 }

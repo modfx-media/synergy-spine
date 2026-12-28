@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/adjusting-hours", cmsFallbackMetadata);
 }
 
-export default function AdjustingHoursPage() {
+function AdjustingHoursPageContent() {
   return (
     <>
       <Header />
@@ -248,5 +249,15 @@ export default function AdjustingHoursPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function AdjustingHoursPage() {
+  return (
+    <CMSRoute path="/resources/adjusting-hours">
+      <AdjustingHoursPageContent />
+    </CMSRoute>
   );
 }

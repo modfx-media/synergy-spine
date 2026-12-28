@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -119,7 +120,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/area-we-serve", cmsFallbackMetadata);
 }
 
-export default function AreaWeServePage() {
+function AreaWeServePageContent() {
   return (
     <>
       <Header />
@@ -520,5 +521,15 @@ export default function AreaWeServePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function AreaWeServePage() {
+  return (
+    <CMSRoute path="/area-we-serve">
+      <AreaWeServePageContent />
+    </CMSRoute>
   );
 }

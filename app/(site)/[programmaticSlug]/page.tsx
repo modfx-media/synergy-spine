@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -153,7 +154,7 @@ function fillCity(text: string, cityName: string): string {
   return text.replace(/\{city\}/g, cityName);
 }
 
-export default async function ProgrammaticPage({ params }: RouteProps) {
+async function ProgrammaticPageContent({ params }: RouteProps) {
   const { programmaticSlug } = await params;
   const parsed = parseSlug(programmaticSlug);
   if (!parsed) {
@@ -913,5 +914,16 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default async function ProgrammaticPage(props: Parameters<typeof ProgrammaticPageContent>[0]) {
+  const { programmaticSlug } = await props.params;
+  return (
+    <CMSRoute path={`/${programmaticSlug}`}>
+      <ProgrammaticPageContent {...props} />
+    </CMSRoute>
   );
 }

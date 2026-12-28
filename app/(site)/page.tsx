@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Header from "@/components/Header";
@@ -19,7 +20,6 @@ import { organizationSchema, SITE_ORIGIN } from "@/lib/site";
 import { getDisplayedGoogleReviews } from "@/lib/google-reviews";
 
 export const revalidate = 3600;
-
 const cmsFallbackMetadata: Metadata = {
   title: {
     absolute: "Chiropractor in Rio Rancho, NM | Synergy Spine & Nerve Center",
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/", cmsFallbackMetadata);
 }
 
-export default async function Home() {
+async function HomeContent() {
   const googleReviews = await getDisplayedGoogleReviews();
 
   return (
@@ -72,5 +72,13 @@ export default async function Home() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export default function Home() {
+  return (
+    <CMSRoute path="/">
+      <HomeContent />
+    </CMSRoute>
   );
 }
