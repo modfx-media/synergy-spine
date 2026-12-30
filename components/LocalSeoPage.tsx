@@ -394,6 +394,18 @@ export default function LocalSeoPage({
                     );
                   })}
                 </ul>
+                {cityName.includes("Albuquerque") && (
+                  <p className="mt-5 text-sm text-brand-text leading-relaxed">
+                    For disc-related back or neck pain, see{" "}
+                    <Link
+                      href="/spinal-decompression-albuquerque-nm/"
+                      className="font-semibold text-brand-blue hover:underline"
+                    >
+                      spinal decompression for Albuquerque patients
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
             </div>
           </section>

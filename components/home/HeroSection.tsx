@@ -175,7 +175,7 @@ export default function HeroSection() {
                       fill="none"
                     />
                   </svg>
-                </span>
+                </span>{" "}
                 <br />
                 for spine and nerve pain.
               </h1>

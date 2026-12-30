@@ -35,25 +35,37 @@ const cmsFallbackMetadata: Metadata = {
 
 const personSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Dr. Brad Fackrell",
-  jobTitle: "Owner, Founder & Chiropractor",
-  image: `https://synergyspineandnerve.com${PORTRAIT_IMAGE}`,
-  url: CANONICAL,
-  worksFor: {
-    "@type": "MedicalBusiness",
-    name: "Synergy Spine and Nerve Center",
-    url: "https://synergyspineandnerve.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "1453 Rio Rancho Blvd-Suite 2",
-      addressLocality: "Rio Rancho",
-      addressRegion: "NM",
-      postalCode: "87124",
-      addressCountry: "US",
+  "@graph": [
+    {
+      "@type": ["Chiropractic", "MedicalClinic", "LocalBusiness"],
+      "@id": "https://synergyspineandnerve.com/#practice",
+      name: "Synergy Spine and Nerve Center",
+      url: "https://synergyspineandnerve.com/",
+      telephone: "+1-505-891-2280",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1453 Rio Rancho Blvd, Suite 2",
+        addressLocality: "Rio Rancho",
+        addressRegion: "NM",
+        postalCode: "87124",
+        addressCountry: "US",
+      },
     },
-    telephone: "+1-505-891-2280",
-  },
+    {
+      "@type": "Person",
+      "@id": `${CANONICAL}#person`,
+      name: "Dr. Brad Fackrell",
+      honorificSuffix: "D.C.",
+      jobTitle: "Owner, Founder & Chiropractor",
+      image: `https://synergyspineandnerve.com${PORTRAIT_IMAGE}`,
+      url: CANONICAL,
+      worksFor: { "@id": "https://synergyspineandnerve.com/#practice" },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Doctor of Chiropractic",
+      },
+    },
+  ],
 };
 
 const FACTS = [
@@ -417,6 +429,96 @@ export default function MeetDrBradPage() {
                     <span>With family</span>
                   </figcaption>
                 </figure>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* CREDENTIALS */}
+        <section className="bg-brand-bg py-16 lg:py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <Reveal>
+              <div className="inline-flex items-center gap-3">
+                <span className="h-px w-10 bg-brand-blue" />
+                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                  Credentials and practice
+                </p>
+              </div>
+              <h2 className="section-title mt-4 text-3xl md:text-4xl text-brand-navyDark font-semibold leading-tight max-w-3xl">
+                Doctor of Chiropractic, owner, and founder of Synergy
+              </h2>
+            </Reveal>
+            <div className="mt-10 grid md:grid-cols-2 gap-6">
+              <Reveal>
+                <div className="rounded-3xl bg-white ring-1 ring-black/5 p-6 h-full">
+                  <h3 className="section-title text-xl text-brand-navyDark font-semibold">
+                    Credentials
+                  </h3>
+                  <ul className="mt-4 space-y-3 text-brand-text leading-relaxed">
+                    <li>Dr. Brad Fackrell, D.C.</li>
+                    <li>Doctor of Chiropractic</li>
+                    <li>Owner, Founder, and Chiropractor at Synergy Spine and Nerve Center</li>
+                    <li>Family and pediatric chiropractic care</li>
+                    <li>Spinal correction specialist</li>
+                  </ul>
+                  <p className="mt-4 text-sm text-brand-textLight leading-relaxed">
+                    The practice describes its doctors as licensed Doctors of
+                    Chiropractic. A state license number is not published on
+                    this website, so it is not listed here.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal delay={80}>
+                <div className="rounded-3xl bg-white ring-1 ring-black/5 p-6 h-full">
+                  <h3 className="section-title text-xl text-brand-navyDark font-semibold">
+                    Years in practice
+                  </h3>
+                  <p className="mt-4 text-brand-text leading-relaxed">
+                    Dr. Brad&apos;s full story page notes that Synergy has been
+                    serving Rio Rancho since 2007. Other pages on this site
+                    describe more than 20 years of care for Rio Rancho
+                    families, and the homepage lists 25+ years in Rio Rancho
+                    and 15,000+ patients cared for.
+                  </p>
+                  <p className="mt-4 text-brand-text leading-relaxed">
+                    New patients start with a Spinal Health Assessment and a
+                    written report of findings before any care plan begins.
+                    The office is at 1453 Rio Rancho Blvd, Suite 2, Rio
+                    Rancho, NM 87124.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <div className="mt-6 rounded-3xl bg-white ring-1 ring-black/5 p-6">
+                <h3 className="section-title text-xl text-brand-navyDark font-semibold">
+                  Techniques used in the practice
+                </h3>
+                <p className="mt-4 text-brand-text leading-relaxed">
+                  Care is matched to the exam. Techniques and services named
+                  on this site include specific spinal adjustments, spinal
+                  correction, family and pediatric care with force scaled to
+                  the child, prenatal care with pregnancy-appropriate
+                  positioning and Webster-informed pelvic work when indicated,
+                  non-surgical spinal decompression when the exam supports it,
+                  SoftWave therapy, and home spinal hygiene. Massage therapy
+                  is available in the same office with Austin.
+                </p>
+                <p className="mt-4 text-sm text-brand-textLight">
+                  <Link
+                    href="/about-us/meet-dr-brad/dr-brads-full-story/"
+                    className="font-semibold text-brand-blue hover:underline"
+                  >
+                    Read Dr. Brad&apos;s full story
+                  </Link>
+                  {" · "}
+                  <Link
+                    href="/schedule/"
+                    className="font-semibold text-brand-blue hover:underline"
+                  >
+                    Schedule a visit
+                  </Link>
+                </p>
               </div>
             </Reveal>
           </div>

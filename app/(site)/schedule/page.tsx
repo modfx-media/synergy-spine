@@ -142,8 +142,8 @@ export default function SchedulePage() {
             <Reveal delay={220}>
               <p className="mt-5 max-w-3xl text-white/80 text-base md:text-lg leading-relaxed">
                 Dr. Brad and Austin are happy to serve you at 1453 Rio
-                Rancho Blvd-Suite #2 in Rio Rancho. Pick a time that works
-, we&apos;ll do the rest.
+                Rancho Blvd, Suite 2 in Rio Rancho. Pick a time that works,
+                and we&apos;ll do the rest.
               </p>
             </Reveal>
           </div>
@@ -230,10 +230,67 @@ export default function SchedulePage() {
                         {PHONE}
                       </a>
                     </p>
+                    <p className="mt-3 text-sm text-white/85">
+                      Or open the{" "}
+                      <Link
+                        href="/booking/"
+                        className="font-semibold underline-offset-4 hover:underline"
+                      >
+                        online booking calendar
+                      </Link>
+                      .
+                    </p>
                   </div>
                 </div>
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        {/* FIRST VISIT */}
+        <section className="bg-white py-16 lg:py-20 border-t border-black/5">
+          <div className="mx-auto max-w-5xl px-6">
+            <Reveal>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                Before you book
+              </p>
+              <h2 className="section-title mt-3 text-3xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
+                What a scheduled visit includes
+              </h2>
+              <p className="mt-5 text-brand-text leading-relaxed max-w-3xl">
+                New patients start with a Spinal Health Assessment, not an
+                adjustment on the first minute. The $37 New Patient Special
+                covers the consultation, the assessment, any X-rays you need,
+                your first treatment if it is safe, and a care plan. The
+                office lists that visit as normally $450. Established patients
+                can book a follow-up with Dr. Brad or Austin the same way.
+              </p>
+            </Reveal>
+            <ul className="mt-8 grid md:grid-cols-2 gap-4">
+              {[
+                "Complete the online intake forms before you arrive, and bring any MRI or X-ray reports you already have.",
+                "Wear comfortable clothes. Decompression visits ask for clothing without zippers or buttons.",
+                "Monday through Thursday appointments only. Friday, Saturday, and Sunday the office is closed.",
+                "If you cannot book online, call (505) 891-2280. If you reach voicemail, leave a message and the office will return the call.",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-2xl bg-brand-bg ring-1 ring-black/5 p-5 text-sm md:text-base text-brand-text leading-relaxed"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-brand-textLight">
+              New to the office? Read{" "}
+              <Link
+                href="/new-folks/first-visit/"
+                className="font-semibold text-brand-blue hover:underline"
+              >
+                what to expect on your first visit
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
