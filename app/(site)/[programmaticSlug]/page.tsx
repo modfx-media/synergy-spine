@@ -973,10 +973,10 @@ async function ProgrammaticPageContent({ params }: RouteProps) {
         <section className="bg-brand-bg py-12">
           <div className="mx-auto max-w-6xl px-6">
             <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
-              People also search
+              Related care
             </p>
             <h2 className="section-title mt-2 text-xl md:text-2xl text-brand-navyDark font-semibold">
-              Related {city.name} searches
+              More ways we help {city.name} patients
             </h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {enriched.alsoSearch.map((item) => (

@@ -95,8 +95,7 @@ export default function HomeLocalIntent() {
           </h2>
           <p className="mt-4 max-w-3xl text-brand-textLight leading-relaxed">
             People look for chiropractic care in Albuquerque, including prenatal, pediatric,
-            sports, and Westside care. These pages cover those searches
-            directly, instead of sending everyone to a generic homepage.
+            sports, and Westside care.
           </p>
         </Reveal>
         <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
