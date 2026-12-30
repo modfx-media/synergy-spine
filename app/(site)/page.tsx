@@ -22,17 +22,17 @@ export const revalidate = 3600;
 
 const cmsFallbackMetadata: Metadata = {
   title: {
-    absolute: "Chiropractor in Rio Rancho, NM | Synergy Spine & Nerve Center",
+    absolute: "Chiropractor Rio Rancho NM | Synergy Spine & Nerve Center",
   },
   description:
-    "Looking for a chiropractor in Rio Rancho, NM? Synergy Spine and Nerve Center treats back pain, sciatica, disc herniation, neuropathy, and family care. 20+ years. Call (505) 891-2280.",
+    "Chiropractor in Rio Rancho, NM for back pain, sciatica, disc herniation, and neuropathy. Synergy Spine & Nerve Center, 20+ years. Call (505) 891-2280.",
   alternates: {
     canonical: `${SITE_ORIGIN}/`,
   },
   openGraph: {
-    title: "Chiropractor in Rio Rancho, NM | Synergy Spine & Nerve",
+    title: "Chiropractor Rio Rancho NM | Synergy Spine & Nerve Center",
     description:
-      "Evidence-based chiropractic in Rio Rancho. Serving Albuquerque, Corrales, Bernalillo, and the East Mountains.",
+      "Chiropractor in Rio Rancho, NM for back pain, sciatica, disc herniation, and neuropathy. Serving Albuquerque, Corrales, and Bernalillo.",
     url: `${SITE_ORIGIN}/`,
   },
 };
@@ -49,7 +49,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema(`${SITE_ORIGIN}/`, googleReviews)),
+          __html: JSON.stringify(organizationSchema(`${SITE_ORIGIN}/`)),
         }}
       />
       <AnnouncementBar />

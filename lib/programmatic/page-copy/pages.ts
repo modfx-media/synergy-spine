@@ -67,11 +67,11 @@ export const PAGES: Record<string, PageCopy> = {
       },
       {
         "q": "Do I need an MRI first?",
-        "a": "Not always. If your exam shows nerve signs, an MRI can confirm a disc problem and rule out things the table should not treat. We will tell you if we think you need one and coordinate with your doctor."
+        "a": "Not always. If your exam shows nerve signs, an MRI can confirm a disc problem and rule out things the table should not treat. We will tell you if we think you need one and coordinate with your doctor. A bulge or herniation on an old report still needs that exam before spinal decompression in Albuquerque is offered."
       },
       {
         "q": "How far is the office from the Westside?",
-        "a": "From Paradise Hills it is about 8 minutes, from Ventana Ranch about 14 and from Taylor Ranch about 17, in light traffic. Rush hour on the Alameda and Paseo del Norte bridges adds time, so we can hold earlier or later slots."
+        "a": "From Paradise Hills it is about 8 minutes, from Ventana Ranch about 14 and from Taylor Ranch about 17, in light traffic. Rush hour on the Alameda and Paseo del Norte bridges adds time, so we can hold earlier or later slots. Spinal decompression in Albuquerque is offered at this one Rio Rancho office, 1453 Rio Rancho Blvd, Suite 2."
       },
       {
         "q": "Is decompression the same as an inversion table?",
@@ -100,6 +100,18 @@ export const PAGES: Record<string, PageCopy> = {
       {
         "q": "Do I need a referral from my doctor?",
         "a": "No. You can book directly with us. If you already see a spine specialist in Albuquerque, bring their notes and we will keep them informed."
+      },
+      {
+        "q": "Can spinal decompression help a herniated disc?",
+        "a": "Sometimes, when the exam and any MRI show a disc problem that is safe to treat on the table. A herniation means the inner disc material has pushed through the outer wall and may irritate a nearby nerve. We screen first. If decompression is a reasonable trial, we set a stop point before the first session. If the findings point to surgery or emergency care, we say so."
+      },
+      {
+        "q": "What about a bulging disc?",
+        "a": "A bulge is a broader outward push of the disc that has not torn through the wall the way a herniation can. Some Albuquerque patients with a bulge and leg or arm symptoms are candidates for a short decompression trial after the exam. A bulge on an old MRI does not by itself mean you need the table."
+      },
+      {
+        "q": "Where can I get spinal decompression near me if I live in Albuquerque?",
+        "a": "Synergy Spine and Nerve Center offers spinal decompression at 1453 Rio Rancho Blvd, Suite 2, Rio Rancho, NM 87124. From Paradise Hills it is about 8 minutes, from the North Valley about 12, and from Taylor Ranch about 17 in light traffic. Call (505) 891-2280 to ask whether an exam is the right first step."
       }
     ],
     "cta": "If you live in Albuquerque and a disc problem keeps pulling you back to the couch, come in for the exam first. We will tell you plainly whether decompression makes sense for you or whether something else should come first."

@@ -718,6 +718,123 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
           </div>
         </section>
 
+        {programmaticSlug === "spinal-decompression-albuquerque-nm" && (
+          <>
+            <section className="bg-white py-16 lg:py-20">
+              <div className="mx-auto max-w-4xl px-6">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                  Disc care
+                </p>
+                <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
+                  Spinal decompression in Albuquerque for a herniated disc
+                </h2>
+                <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
+                  A herniated disc means the inner material has pushed through
+                  the outer wall and may press on a nearby nerve. Albuquerque
+                  patients often notice that as low-back pain with sciatica,
+                  or neck pain that runs into an arm. Spinal decompression is
+                  one non-surgical option we consider after the exam, not a
+                  treatment we start from an MRI report alone.
+                </p>
+                <p className="mt-4 text-base md:text-lg text-brand-text leading-relaxed">
+                  The visit starts with history, reflexes, strength, sensation,
+                  and the orthopedic tests that separate a disc problem from a
+                  hip, sacroiliac joint, or muscle strain. We review any MRI
+                  you already have from an Albuquerque imaging center. If the
+                  findings fit a disc case that is safe for the table, we can
+                  trial decompression with a written stop point. Progressive
+                  weakness, saddle numbness, or new bladder or bowel changes
+                  need emergency care, not a traction session.
+                </p>
+                <p className="mt-4 text-base md:text-lg text-brand-text leading-relaxed">
+                  Related reading:{" "}
+                  <Link
+                    href="/herniated-disc-treatment-albuquerque-nm/"
+                    className="font-semibold text-brand-blue hover:underline"
+                  >
+                    herniated disc treatment in Albuquerque
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+
+            <section className="bg-brand-bg py-16 lg:py-20">
+              <div className="mx-auto max-w-4xl px-6">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                  Disc care
+                </p>
+                <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
+                  Spinal decompression in Albuquerque for a bulging disc
+                </h2>
+                <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
+                  A bulging disc is a broader outward push of the disc. It has
+                  not torn through the wall the way a herniation can, but it
+                  can still irritate a nerve and send pain, tingling, or
+                  numbness into a leg or arm. Many people have a bulge on
+                  imaging and feel little from it. The exam decides whether
+                  the bulge is the driver of your symptoms.
+                </p>
+                <p className="mt-4 text-base md:text-lg text-brand-text leading-relaxed">
+                  When a bulge and nerve signs line up, care here may combine
+                  spinal decompression, specific adjustments, and home spinal
+                  hygiene. Sessions stay fully clothed. A firm stretch is
+                  normal; sharp or rising pain means we stop and reassess. We
+                  do not treat every bulge with a long prepaid package. If the
+                  trial does not change sitting time, walking distance, or
+                  radiating pain, we stop and talk about other care or a
+                  physician referral.
+                </p>
+              </div>
+            </section>
+
+            <section className="bg-white py-16 lg:py-20">
+              <div className="mx-auto max-w-4xl px-6">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                  Near me
+                </p>
+                <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
+                  Spinal decompression Albuquerque patients can reach from nearby neighborhoods
+                </h2>
+                <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
+                  People searching “spinal decompression near me” in
+                  Albuquerque usually want a clinic they can reach without
+                  guessing. Synergy Spine and Nerve Center is one Rio Rancho
+                  office at 1453 Rio Rancho Blvd, Suite 2, Rio Rancho, NM
+                  87124, on NM 528 near Sara Road. There is no second
+                  Albuquerque storefront. Westside and North Valley patients
+                  are often closer to this office than to a downtown clinic.
+                </p>
+                <p className="mt-4 text-base md:text-lg text-brand-text leading-relaxed">
+                  Light-traffic drive times already listed on this page:
+                  Paradise Hills about 8 minutes, North Valley about 12
+                  minutes, Taylor Ranch about 17 minutes, Old Town about 22
+                  minutes, and Nob Hill about 28 minutes. Hours are Monday
+                  8:00 AM to 5:30 PM, Tuesday 1:00 to 5:00 PM, Wednesday 10:00
+                  AM to 5:30 PM, and Thursday 1:00 to 5:30 PM. The office is
+                  closed Friday through Sunday. Call (505) 891-2280 or use the
+                  schedule page to book the exam first.
+                </p>
+                <p className="mt-4 text-base md:text-lg text-brand-text leading-relaxed">
+                  <Link
+                    href="/schedule/"
+                    className="font-semibold text-brand-blue hover:underline"
+                  >
+                    Schedule a visit
+                  </Link>
+                  {" · "}
+                  <Link
+                    href="/chiropractor-albuquerque-nm/"
+                    className="font-semibold text-brand-blue hover:underline"
+                  >
+                    Chiropractor in Albuquerque
+                  </Link>
+                </p>
+              </div>
+            </section>
+          </>
+        )}
+
         {/* FAQ */}
         <section className="bg-brand-bg py-16 lg:py-20">
           <div className="mx-auto max-w-4xl px-6">
@@ -824,6 +941,19 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                   );
                 })}
               </ul>
+              {city.name.includes("Albuquerque") &&
+                programmaticSlug !== "spinal-decompression-albuquerque-nm" && (
+                  <p className="mt-6 text-sm text-brand-text leading-relaxed">
+                    Disc-related back or neck pain? See{" "}
+                    <Link
+                      href="/spinal-decompression-albuquerque-nm/"
+                      className="font-semibold text-brand-blue hover:underline"
+                    >
+                      spinal decompression in Albuquerque
+                    </Link>
+                    .
+                  </p>
+                )}
               <p className="mt-6 text-sm text-brand-textLight">
                 Or browse all{" "}
                 <Link
