@@ -78,7 +78,7 @@ const HUBS = [
     href: "/neuropathy/",
     kicker: "Nerve pain",
     title: "Neuropathy treatment",
-    body: "Burning feet, stocking-glove numbness, and nerve pain — the hub Google still sends 400+ impressions to.",
+    body: "Burning feet, stocking-glove numbness, and nerve pain.",
   },
 ];
 
@@ -88,7 +88,7 @@ export default function HomeLocalIntent() {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
-            Local searches we actually serve
+            Communities we serve
           </p>
           <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
             Chiropractic for Rio Rancho — and the metro that drives here

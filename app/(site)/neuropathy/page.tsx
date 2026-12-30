@@ -168,9 +168,7 @@ function NeuropathyPageContent() {
               Four drivers we separate on visit one
             </h2>
             <p className="mt-4 text-brand-textLight leading-relaxed max-w-3xl">
-              Google searches “doctors who specialize in peripheral neuropathy
-              near me” and “neuropathy treatment.” Those queries fail if every
-              page says “we help nerves” without a decision tree. This is ours.
+              Neuropathy care needs a decision tree, not a general “we help nerves.” This is ours.
             </p>
             <ul className="mt-10 grid md:grid-cols-2 gap-4">
               {DRIVERS.map((d) => (
