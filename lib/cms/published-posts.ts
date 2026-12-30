@@ -7,9 +7,10 @@ import type { Post } from "@/payload-types"
 import { cmsArticleFromDoc, mergeBlogPosts, type CmsArticle } from "@/lib/cms/blog-index"
 import { CMS_CACHE_REVALIDATE, CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { cmsConfigured, getCMS } from "@/lib/cms/queries"
-import { withCMS } from "@/lib/cms/safe"
+import { serveUncachedFallback, withCMS } from "@/lib/cms/safe"
 import type { BlogPost } from "@/lib/blog-posts"
 import { isLivePublishDay } from "@/lib/ranked/html-to-post"
+import { getLocalBlogPosts } from "@/lib/ranked/local-posts"
 import { getPublishedBlogPosts } from "@/lib/ranked/posts"
 import { toBlogPosts } from "@/lib/ranked/ui"
 
@@ -70,7 +71,7 @@ async function blobURLForFilename(filename: string): Promise<string | null> {
       const meta = await head(key)
       if (meta.url) return meta.url
     } catch (error) {
-      if (!(error instanceof BlobNotFoundError)) return null
+      if (!(error instanceof BlobNotFoundError)) throw error
     }
   }
   return null
@@ -229,8 +230,34 @@ const cachedPublishedCMSArticles = unstable_cache(
   { revalidate: CMS_CACHE_REVALIDATE, tags: [CMS_CACHE_TAG] },
 )
 
+/** Strict published listing. Throws on CMS, Ranked, Blob, or Google Docs failures. */
+export async function getSiteBlogPostsStrict(): Promise<BlogPost[]> {
+  const fallback = toBlogPosts(await getPublishedBlogPosts())
+  if (!cmsConfigured()) return fallback
+  const cmsPosts = (await cachedPublishedCMSArticles()).filter((article) =>
+    isLivePublishDay(article.isoDate),
+  )
+  return mergeBlogPosts(fallback, cmsPosts)
+}
+
 export const getSiteBlogPosts = cache(async (): Promise<BlogPost[]> => {
-  const fallback = toBlogPosts(await getPublishedBlogPosts().catch(() => []))
+  let fallback: BlogPost[]
+  try {
+    fallback = toBlogPosts(await getPublishedBlogPosts())
+  } catch (error) {
+    console.error("[blog] ranked listing failed", error)
+    const local = toBlogPosts(
+      getLocalBlogPosts().filter((post) => isLivePublishDay(post.publishDate)),
+    )
+    if (!cmsConfigured()) return serveUncachedFallback(local)
+    const listing = await withCMS(async () => {
+      const cmsPosts = (await cachedPublishedCMSArticles()).filter((article) =>
+        isLivePublishDay(article.isoDate),
+      )
+      return mergeBlogPosts(local, cmsPosts)
+    }, local)
+    return serveUncachedFallback(listing)
+  }
   if (!cmsConfigured()) return fallback
   return withCMS(async () => {
     const cmsPosts = (await cachedPublishedCMSArticles()).filter((article) =>

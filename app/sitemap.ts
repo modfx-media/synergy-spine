@@ -3,8 +3,9 @@ import { CATEGORIES, categorySlug, POSTS } from "@/lib/blog-posts"
 import { CITIES } from "@/lib/programmatic/cities"
 import { SERVICES } from "@/lib/programmatic/services"
 import { CHIROPRACTIC_SERVICES, MASSAGE_SERVICES } from "@/lib/services-catalog"
-import { getSiteBlogPosts } from "@/lib/cms/published-posts"
-import { getPublishedSitemapMeta } from "@/lib/cms/sitemap"
+import { getSiteBlogPostsStrict } from "@/lib/cms/published-posts"
+import { getPublishedSitemapMeta, type SitemapMeta } from "@/lib/cms/sitemap"
+import { isProductionBuild } from "@/lib/cms/safe"
 import { normalizePath, publicPath } from "@/lib/cms/paths"
 import { SITE_ORIGIN as BASE_URL } from "@/lib/site"
 import {
@@ -32,11 +33,11 @@ function buildEntries(paths: string[], priority: number, lastModified: Date): En
   }))
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+function buildSitemap(
+  listing: typeof POSTS,
+  cms: Map<string, SitemapMeta>,
+): MetadataRoute.Sitemap {
   const lastModified = new Date()
-  const published = await getSiteBlogPosts().catch(() => [])
-  const listing = published.length ? published : POSTS
-  const cms = await getPublishedSitemapMeta()
 
   const blogPostEntries: Entry[] = listing.map((p) => ({
     url: `${BASE_URL}/blog/${p.slug}/`,
@@ -132,4 +133,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return filtered
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const listing = await getSiteBlogPostsStrict()
+    const cms = await getPublishedSitemapMeta()
+    return buildSitemap(listing.length ? listing : POSTS, cms)
+  } catch (error) {
+    console.error("[sitemap] strict read failed", error)
+    // Build may finish with the designed URL list. Runtime throws so Next keeps
+    // the previous sitemap instead of caching one that dropped CMS URLs or rules.
+    if (isProductionBuild()) return buildSitemap(POSTS, new Map())
+    throw error
+  }
 }

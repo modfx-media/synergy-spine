@@ -3,7 +3,6 @@ import { unstable_cache } from "next/cache"
 import { cmsConfigured, getCMS, type RoutedContent } from "@/lib/cms/queries"
 import { CMS_CACHE_REVALIDATE, CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { normalizePath } from "@/lib/cms/paths"
-import { withCMS } from "@/lib/cms/safe"
 
 export type SitemapMeta = {
   updatedAt?: string
@@ -48,7 +47,8 @@ const cachedSitemapMeta = unstable_cache(loadPublishedSitemapMeta, ["cms-sitemap
   tags: [CMS_CACHE_TAG],
 })
 
+/** Strict CMS sitemap metadata. Throws on database errors so a failed read cannot drop exclusion rules. */
 export function getPublishedSitemapMeta(): Promise<Map<string, SitemapMeta>> {
   if (!cmsConfigured()) return Promise.resolve(new Map())
-  return withCMS(async () => new Map(await cachedSitemapMeta()), new Map())
+  return cachedSitemapMeta().then((entries) => new Map(entries))
 }

@@ -57,7 +57,7 @@ export async function getThisSiteProjectId(projectId?: string): Promise<string |
   if (!hasRankedApiKey()) return configured ?? null
 
   const siteHost = hostFromUrl(SITE_ORIGIN)
-  const projects = await listRankedProjects().catch(() => [])
+  const projects = await listRankedProjects()
   const byWebsite = siteHost
     ? projects.find((p) => hostFromUrl(p.websiteUrl || p.website_url) === siteHost)
     : undefined

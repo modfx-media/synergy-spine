@@ -12,6 +12,7 @@ import {
 } from "@/lib/cms/mergeDesigned"
 import { isBlogArticlePath, normalizePath } from "@/lib/cms/paths"
 import { cmsConfigured } from "@/lib/cms/queries"
+import { withCMS } from "@/lib/cms/safe"
 
 function schemaScript(path: string, doc: Record<string, unknown> | undefined) {
   if (!doc) return null
@@ -45,7 +46,7 @@ export async function CMSRoute({
     )
   }
 
-  const routed = await loadRoutedContent(normalized)
+  const routed = await withCMS(() => loadRoutedContent(normalized), null)
   // Designed routes always render `children`, in draft preview and after publish.
   // A CMS doc contributes SEO and schema only. The generic renderer is for
   // CMS-only paths whose document actually has content.

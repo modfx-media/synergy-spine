@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { draftMode } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -24,11 +24,37 @@ import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { getCMSBlogPost, getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { cmsConfigured } from "@/lib/cms/queries";
-import { withCMS } from "@/lib/cms/safe";
+import { serveUncachedFallback } from "@/lib/cms/safe";
 import { SITE_ORIGIN } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
+
+async function resolvePublishedPost(slug: string, draft: boolean) {
+  let cmsError: unknown
+  let cms = null
+  try {
+    cms = await getCMSBlogPost(slug, draft)
+  } catch (error) {
+    unstable_rethrow(error)
+    cmsError = error
+  }
+  if (cms) return { cms, data: undefined }
+
+  try {
+    const data = await getPublishedBlogPost(slug)
+    if (cmsError) {
+      if (!data) throw cmsError
+      // CMS failed; a compiled post can still render, but this HTML must not be stored.
+      await serveUncachedFallback(null)
+    }
+    return { cms: null, data }
+  } catch (error) {
+    unstable_rethrow(error)
+    if (cmsError) throw cmsError
+    throw error
+  }
+}
 
 export async function generateStaticParams() {
   const posts = await getSiteBlogPosts().catch(() => []);
@@ -42,8 +68,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const draft = cmsConfigured() ? (await draftMode()).isEnabled : false;
-  const cms = await withCMS(() => getCMSBlogPost(slug, draft), null);
-  const data = cms ? null : await getPublishedBlogPost(slug);
+  const { cms, data } = await resolvePublishedPost(slug, draft);
   if (!cms && !data) {
     return withCMSMetadata(`/blog/${slug}`, {
       title: "Post not found | Synergy Spine & Nerve Center",
@@ -81,8 +106,7 @@ async function BlogPostPageContent({
 }) {
   const { slug } = await params;
   const draft = cmsConfigured() ? (await draftMode()).isEnabled : false;
-  const cms = await withCMS(() => getCMSBlogPost(slug, draft), null);
-  const data = cms ? null : await getPublishedBlogPost(slug);
+  const { cms, data } = await resolvePublishedPost(slug, draft);
   if (!cms && !data) notFound();
 
   const post: BlogPost = cms ?? toBlogPost(data!);

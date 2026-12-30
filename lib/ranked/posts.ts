@@ -95,20 +95,12 @@ export async function getLiveRankedBlogPosts(
           console.info(`[ranked] skipping duplicate of a compiled post: ${item.title}`)
           return null
         }
-        let detail: RankedContentDetail | null = null
-        try {
-          detail = await getRankedContentDetail(item.id, id)
-        } catch (err) {
-          console.error(`[ranked] detail failed for ${item.id}`, err)
+        const detail = await getRankedContentDetail(item.id, id)
+        const html = await resolveArticleHtml(item, detail)
+        if (!html) {
+          throw new Error(`[ranked] article HTML missing for ${item.id}`)
         }
-        try {
-          const html = await resolveArticleHtml(item, detail)
-          if (!html) return null
-          return { source: detail ?? item, html }
-        } catch (err) {
-          console.error(`[ranked] article HTML failed for ${item.id}`, err)
-          return null
-        }
+        return { source: detail ?? item, html }
       }),
     )
 
@@ -125,7 +117,9 @@ export async function getLiveRankedBlogPosts(
         slug,
         coverImage: source.featured_image_url,
       })
-      if (!post) continue
+      if (!post) {
+        throw new Error(`[ranked] article HTML could not be converted for ${source.id}`)
+      }
       post.coverImage = await getRankedCoverImage({
         contentId: source.id,
         title: source.title,
@@ -141,7 +135,7 @@ export async function getLiveRankedBlogPosts(
     return ensureUniquePublishDates(ensureUniqueCoverImages(posts))
   } catch (err) {
     console.error('[ranked] failed to load content calendar', err)
-    return []
+    throw err
   }
 }
 
