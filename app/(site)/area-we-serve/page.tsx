@@ -384,7 +384,7 @@ function AreaWeServePageContent() {
                             href={`/${service.slug}-rio-rancho-nm/`}
                             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:underline underline-offset-4"
                           >
-                            Visit the {service.name} hub page
+                            Visit the {service.name} page
                             <span aria-hidden="true">→</span>
                           </Link>
                         </div>
