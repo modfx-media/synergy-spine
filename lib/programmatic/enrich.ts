@@ -82,7 +82,7 @@ function corridorCopy(city: CityCopy): { road: string; life: string; search: str
       return {
         road: `${city.name} sits on the I-25 / US-550 / Corrales Road grid. Plan on about ${city.driveMin} minutes to Suite 2, with landmarks like ${city.landmarks[0]}.`,
         life: `Village and North Valley patients from ${city.neighborhoods.slice(0, 2).join(" and ")} usually want a thorough exam, not a 6-minute “crack and go” chain visit.`,
-        search: `Local intent here is “chiropractor ${city.name.toLowerCase()},” “chiropractor bernalillo,” and “chiropractor corrales.”`,
+        search: `People nearby often look for a chiropractor in ${city.name}, Bernalillo, or Corrales.`,
       };
     case "east-mountains":
       return {
@@ -173,7 +173,7 @@ function searchIntentCopy(service: ServiceCopy, city: CityCopy): string {
   const n = city.name;
   switch (service.slug) {
     case "chiropractor":
-      return `Google still sends most local clicks to map-pack names (Absolute, Lundgren, CareMore/Lifetime). This page exists so “chiropractor ${n.toLowerCase()},” “chiropractor ${n.toLowerCase()} nm,” “best chiropractor ${n.toLowerCase()},” and “family chiropractor albuquerque” have a real Rio Rancho clinic behind them — with NAP, hours, and a phone you can call: (505) 891-2280.`;
+      return `Google still sends most local clicks to map-pack names (Absolute, Lundgren, CareMore/Lifetime). This page exists so “chiropractor ${n.toLowerCase()},” “chiropractor ${n.toLowerCase()} nm,” “best chiropractor ${n.toLowerCase()},” and “family chiropractor albuquerque” have a real Rio Rancho clinic behind them — with our address, hours, and a phone you can call: (505) 891-2280.`;
     case "spinal-decompression":
       return `${n} searches for non-surgical disc care overlap “spinal decompression,” “herniated disc treatment,” and “sciatica.” We only decompress when exam and (when needed) imaging say the disc is the driver.`;
     case "sciatica-relief":

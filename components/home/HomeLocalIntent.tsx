@@ -94,9 +94,9 @@ export default function HomeLocalIntent() {
             Chiropractic for Rio Rancho — and the metro that drives here
           </h2>
           <p className="mt-4 max-w-3xl text-brand-textLight leading-relaxed">
-            Competitors rank for “chiropractor Albuquerque,” prenatal, pediatric,
-            sports, and Westside modifiers. These hubs match those queries to
-            real pages, not a generic homepage.
+            People look for chiropractic care in Albuquerque, including prenatal, pediatric,
+            sports, and Westside care. These pages cover those searches
+            directly, instead of sending everyone to a generic homepage.
           </p>
         </Reveal>
         <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
