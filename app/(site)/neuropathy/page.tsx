@@ -67,7 +67,7 @@ const FAQS = [
   },
   {
     q: "Why did Google used to show this URL as a 404?",
-    a: "The old WordPress slug /neuropathy/ was dropped in the Next.js rebuild. This hub is the replacement so “neuropathy,” “neuropathy treatment near me,” and “doctors who specialize in peripheral neuropathy near me” have a real, indexed page again.",
+    a: "This page covers neuropathy care, including “neuropathy treatment near me” and “doctors who specialize in peripheral neuropathy near me.”",
   },
   {
     q: "Do Albuquerque patients come here for nerve pain?",
