@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/mobility-disk-for-lower-back", cmsFallbackMetadata);
 }
 
-export default function MobilityDiskPage() {
+function MobilityDiskPageContent() {
   return (
     <VideoPage
       title="Mobility Disk for Lower Back"
@@ -59,5 +60,15 @@ export default function MobilityDiskPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function MobilityDiskPage() {
+  return (
+    <CMSRoute path="/mobility-disk-for-lower-back">
+      <MobilityDiskPageContent />
+    </CMSRoute>
   );
 }

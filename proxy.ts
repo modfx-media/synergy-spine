@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { normalizePath } from "@/lib/cms/paths"
 import { redirectProductionVercelHost } from "@/lib/vercelHostRedirect"
 
 function isPayloadPath(pathname: string): boolean {
@@ -31,15 +30,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`${pathname}/`, request.url), 308)
   }
 
-  const requestHeaders = new Headers(request.headers)
-  requestHeaders.set("x-pathname", normalizePath(pathname))
-
   if (isPayloadPath(pathname) && !pathname.endsWith("/") && !pathname.includes(".")) {
     const url = new URL(`${pathname}/`, request.url)
-    return NextResponse.rewrite(url, { request: { headers: requestHeaders } })
+    return NextResponse.rewrite(url)
   }
 
-  return NextResponse.next({ request: { headers: requestHeaders } })
+  return NextResponse.next()
 }
 
 export const config = {

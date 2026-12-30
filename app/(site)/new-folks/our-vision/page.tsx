@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -86,7 +87,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/new-folks/our-vision", cmsFallbackMetadata);
 }
 
-export default function OurVisionPage() {
+function OurVisionPageContent() {
   return (
     <>
       <Header />
@@ -559,5 +560,15 @@ export default function OurVisionPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function OurVisionPage() {
+  return (
+    <CMSRoute path="/new-folks/our-vision">
+      <OurVisionPageContent />
+    </CMSRoute>
   );
 }

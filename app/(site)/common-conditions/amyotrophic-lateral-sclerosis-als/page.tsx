@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -67,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/common-conditions/amyotrophic-lateral-sclerosis-als", cmsFallbackMetadata);
 }
 
-export default function ALSPage() {
+function ALSPageContent() {
   return (
     <>
       <script
@@ -286,5 +287,15 @@ export default function ALSPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ALSPage() {
+  return (
+    <CMSRoute path="/common-conditions/amyotrophic-lateral-sclerosis-als">
+      <ALSPageContent />
+    </CMSRoute>
   );
 }

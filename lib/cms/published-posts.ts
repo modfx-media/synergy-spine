@@ -1,8 +1,11 @@
+import { unstable_cache } from "next/cache"
 import { cache } from "react"
 import { BlobNotFoundError, head } from "@vercel/blob"
+import type { Where } from "payload"
 
 import type { Post } from "@/payload-types"
 import { cmsArticleFromDoc, mergeBlogPosts, type CmsArticle } from "@/lib/cms/blog-index"
+import { CMS_CACHE_REVALIDATE, CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { cmsConfigured, getCMS } from "@/lib/cms/queries"
 import { withCMS } from "@/lib/cms/safe"
 import type { BlogPost } from "@/lib/blog-posts"
@@ -109,6 +112,7 @@ async function hydrateLexicalMedia(content: unknown): Promise<void> {
       depth: 0,
       limit: ids.length,
       pagination: false,
+      overrideAccess: false,
     })
     const byId = new Map(media.docs.map((doc) => [String(doc.id), doc]))
     for (const node of pending) {
@@ -155,20 +159,21 @@ async function featuredImage(doc: Post): Promise<unknown> {
       id: image,
       depth: 0,
       disableErrors: true,
+      overrideAccess: false,
     })
     if (media) image = media
   }
   return resolveMediaValue(image)
 }
 
-export const getCMSBlogPost = cache(async (slug: string, draft: boolean): Promise<CmsArticle | null> => {
-  if (!cmsConfigured()) return null
+async function loadCMSBlogPost(slug: string, draft: boolean): Promise<CmsArticle | null> {
   const payload = await getCMS()
+  const bySlug: Where = {
+    or: [{ slug: { equals: slug } }, { path: { equals: `/blog/${slug}` } }],
+  }
   const result = await payload.find({
     collection: "posts",
-    where: {
-      or: [{ slug: { equals: slug } }, { path: { equals: `/blog/${slug}` } }],
-    },
+    where: draft ? bySlug : { and: [bySlug, { _status: { equals: "published" } }] },
     draft,
     overrideAccess: draft,
     depth: 2,
@@ -180,12 +185,24 @@ export const getCMSBlogPost = cache(async (slug: string, draft: boolean): Promis
   if (!draft && doc._status !== "published") return null
   await hydrateLexicalMedia(doc.content)
   const article = articleFromPost(doc, await featuredImage(doc))
+  return article
+}
+
+const cachedPublishedBlogPost = unstable_cache(
+  (slug: string) => loadCMSBlogPost(slug, false),
+  ["cms-published-blog-post"],
+  { revalidate: CMS_CACHE_REVALIDATE, tags: [CMS_CACHE_TAG] },
+)
+
+export const getCMSBlogPost = cache(async (slug: string, draft: boolean): Promise<CmsArticle | null> => {
+  if (!cmsConfigured()) return null
+  const article = draft ? await loadCMSBlogPost(slug, true) : await cachedPublishedBlogPost(slug)
   if (!article) return null
   if (!draft && !isLivePublishDay(article.isoDate)) return null
   return article
 })
 
-async function listPublishedCMSArticles(): Promise<CmsArticle[]> {
+async function loadPublishedCMSArticles(): Promise<CmsArticle[]> {
   const payload = await getCMS()
   const result = await payload.find({
     collection: "posts",
@@ -194,22 +211,31 @@ async function listPublishedCMSArticles(): Promise<CmsArticle[]> {
     depth: 2,
     limit: 200,
     pagination: false,
+    overrideAccess: false,
   })
   const articles: CmsArticle[] = []
   for (const doc of result.docs) {
     if (doc._status !== "published") continue
     await hydrateLexicalMedia(doc.content)
     const article = articleFromPost(doc, await featuredImage(doc))
-    if (article && isLivePublishDay(article.isoDate)) articles.push(article)
+    if (article) articles.push(article)
   }
   return articles
 }
+
+const cachedPublishedCMSArticles = unstable_cache(
+  loadPublishedCMSArticles,
+  ["cms-published-articles"],
+  { revalidate: CMS_CACHE_REVALIDATE, tags: [CMS_CACHE_TAG] },
+)
 
 export const getSiteBlogPosts = cache(async (): Promise<BlogPost[]> => {
   const fallback = toBlogPosts(await getPublishedBlogPosts().catch(() => []))
   if (!cmsConfigured()) return fallback
   return withCMS(async () => {
-    const cmsPosts = await listPublishedCMSArticles()
+    const cmsPosts = (await cachedPublishedCMSArticles()).filter((article) =>
+      isLivePublishDay(article.isoDate),
+    )
     return mergeBlogPosts(fallback, cmsPosts)
   }, fallback)
 })

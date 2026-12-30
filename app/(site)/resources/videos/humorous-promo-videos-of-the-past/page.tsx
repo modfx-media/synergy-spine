@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const SLUG = "humorous-promo-videos-of-the-past";
 const CANONICAL = `https://synergyspineandnerve.com/resources/videos/${SLUG}/`;
 
@@ -79,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/videos/humorous-promo-videos-of-the-past", cmsFallbackMetadata);
 }
 
-export default function HumorousPromoVideosOfThePastPage() {
+function HumorousPromoVideosOfThePastPageContent() {
   return (
     <>
       <Header />
@@ -275,5 +276,13 @@ export default function HumorousPromoVideosOfThePastPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
     </>
+  );
+}
+
+export default function HumorousPromoVideosOfThePastPage() {
+  return (
+    <CMSRoute path="/resources/videos/humorous-promo-videos-of-the-past">
+      <HumorousPromoVideosOfThePastPageContent />
+    </CMSRoute>
   );
 }

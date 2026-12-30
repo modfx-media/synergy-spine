@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import Reveal from "@/components/Reveal";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const CANONICAL = "https://synergyspineandnerve.com/resources/";
 
 const cmsFallbackMetadata: Metadata = {
@@ -133,7 +134,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources", cmsFallbackMetadata);
 }
 
-export default function ResourcesPage() {
+function ResourcesPageContent() {
   return (
     <>
       <Header />
@@ -370,5 +371,13 @@ export default function ResourcesPage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function ResourcesPage() {
+  return (
+    <CMSRoute path="/resources">
+      <ResourcesPageContent />
+    </CMSRoute>
   );
 }

@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/rof", cmsFallbackMetadata);
 }
 
-export default function ROFPage() {
+function ROFPageContent() {
   return (
     <>
       <Header />
@@ -160,5 +161,15 @@ export default function ROFPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ROFPage() {
+  return (
+    <CMSRoute path="/rof">
+      <ROFPageContent />
+    </CMSRoute>
   );
 }

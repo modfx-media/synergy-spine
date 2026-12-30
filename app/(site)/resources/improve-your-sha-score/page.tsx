@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -10,7 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 import BookTrigger from "@/components/booking/BookTrigger";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const HERO_IMAGE = "/resources/spinal-health-assessment.jpeg";
 const CANONICAL =
   "https://synergyspineandnerve.com/resources/improve-your-sha-score/";
@@ -34,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/improve-your-sha-score", cmsFallbackMetadata);
 }
 
-export default function ImproveSHAScorePage() {
+function ImproveSHAScorePageContent() {
   return (
     <>
       <Header />
@@ -410,5 +411,13 @@ export default function ImproveSHAScorePage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function ImproveSHAScorePage() {
+  return (
+    <CMSRoute path="/resources/improve-your-sha-score">
+      <ImproveSHAScorePageContent />
+    </CMSRoute>
   );
 }

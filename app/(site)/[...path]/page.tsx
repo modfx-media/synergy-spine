@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -27,10 +28,21 @@ export async function generateMetadata({
   return withCMSMetadata(pathname, cmsOnlyFallbackMetadata(routed.doc))
 }
 
-export default async function CmsOnlyPage({ params }: { params: Promise<Params> }) {
+async function CmsOnlyPageContent({ params }: { params: Promise<Params> }) {
   const { path } = await params
   const pathname = pathnameFrom(path)
   const routed = await loadRoutedContent(pathname)
   if (!cmsOnlyDocIsRenderable(routed)) notFound()
   return <RenderRoutedContent doc={routed.doc} />
+}
+
+export const revalidate = 3600;
+
+export default async function CmsOnlyPage(props: Parameters<typeof CmsOnlyPageContent>[0]) {
+  const { path } = await props.params;
+  return (
+    <CMSRoute path={pathnameFrom(path)}>
+      <CmsOnlyPageContent {...props} />
+    </CMSRoute>
+  );
 }

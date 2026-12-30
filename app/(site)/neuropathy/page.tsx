@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -90,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/neuropathy", cmsFallbackMetadata);
 }
 
-export default function NeuropathyPage() {
+function NeuropathyPageContent() {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -261,5 +262,15 @@ export default function NeuropathyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function NeuropathyPage() {
+  return (
+    <CMSRoute path="/neuropathy">
+      <NeuropathyPageContent />
+    </CMSRoute>
   );
 }

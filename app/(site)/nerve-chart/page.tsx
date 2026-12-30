@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -104,7 +105,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/nerve-chart", cmsFallbackMetadata);
 }
 
-export default function NerveChartPage() {
+function NerveChartPageContent() {
   return (
     <>
       <Header />
@@ -371,5 +372,15 @@ export default function NerveChartPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function NerveChartPage() {
+  return (
+    <CMSRoute path="/nerve-chart">
+      <NerveChartPageContent />
+    </CMSRoute>
   );
 }

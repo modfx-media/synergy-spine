@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -96,7 +97,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/contact-us", cmsFallbackMetadata);
 }
 
-export default function ContactUsPage() {
+function ContactUsPageContent() {
   return (
     <>
       <Header />
@@ -464,5 +465,15 @@ export default function ContactUsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ContactUsPage() {
+  return (
+    <CMSRoute path="/contact-us">
+      <ContactUsPageContent />
+    </CMSRoute>
   );
 }

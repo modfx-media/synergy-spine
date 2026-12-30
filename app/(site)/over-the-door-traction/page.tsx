@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/over-the-door-traction", cmsFallbackMetadata);
 }
 
-export default function OverTheDoorTractionPage() {
+function OverTheDoorTractionPageContent() {
   return (
     <VideoPage
       title="Over the Door Traction"
@@ -59,5 +60,15 @@ export default function OverTheDoorTractionPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function OverTheDoorTractionPage() {
+  return (
+    <CMSRoute path="/over-the-door-traction">
+      <OverTheDoorTractionPageContent />
+    </CMSRoute>
   );
 }

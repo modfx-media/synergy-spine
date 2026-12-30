@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import LocalSeoPage, { buildLocalSeoMetadata } from "@/components/LocalSeoPage";
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/chiropractic-bosque-farms-nm", cmsFallbackMetadata);
 }
 
-export default function Page() {
+function PageContent() {
   return (
     <LocalSeoPage
       cityName={CITY}
@@ -34,5 +35,15 @@ export default function Page() {
       introParagraph={INTRO}
       nearbyAreas={NEARBY}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function Page() {
+  return (
+    <CMSRoute path="/chiropractic-bosque-farms-nm">
+      <PageContent />
+    </CMSRoute>
   );
 }

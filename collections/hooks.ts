@@ -1,13 +1,15 @@
-import { revalidatePath } from "next/cache"
+import { revalidatePath, revalidateTag } from "next/cache"
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
   CollectionBeforeChangeHook,
   FieldHook,
+  GlobalAfterChangeHook,
   TextField,
 } from "payload"
 
 import { normalizePath } from "@/lib/cms/paths"
+import { CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { pathsToRevalidate, pathsToRevalidateOnDelete } from "@/lib/cms/revalidate-paths"
 
 export const emptyToNull: FieldHook = ({ value }) => {
@@ -59,12 +61,34 @@ function safeRevalidate(path: string) {
   }
 }
 
+function safeRevalidateCMSTag() {
+  try {
+    revalidateTag(CMS_CACHE_TAG, "max")
+  } catch (error) {
+    console.error("[cms] revalidate tag failed", error)
+  }
+}
+
 export const revalidatePublished: CollectionAfterChangeHook = ({ doc, previousDoc }) => {
-  for (const path of pathsToRevalidate(doc, previousDoc)) safeRevalidate(path)
+  const paths = pathsToRevalidate(doc, previousDoc)
+  for (const path of paths) safeRevalidate(path)
+  if (paths.length) safeRevalidateCMSTag()
   return doc
 }
 
 export const revalidateDeleted: CollectionAfterDeleteHook = ({ doc }) => {
-  for (const path of pathsToRevalidateOnDelete(doc)) safeRevalidate(path)
+  const paths = pathsToRevalidateOnDelete(doc)
+  for (const path of paths) safeRevalidate(path)
+  if (paths.length) safeRevalidateCMSTag()
+  return doc
+}
+
+export const revalidateGlobal: GlobalAfterChangeHook = ({ doc }) => {
+  try {
+    revalidateTag(CMS_CACHE_TAG, "max")
+    revalidatePath("/", "layout")
+  } catch (error) {
+    console.error("[cms] global revalidate failed", error)
+  }
   return doc
 }

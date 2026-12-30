@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache"
 
 import { cmsConfigured, getCMS, type RoutedContent } from "@/lib/cms/queries"
+import { CMS_CACHE_REVALIDATE, CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { normalizePath } from "@/lib/cms/paths"
 import { withCMS } from "@/lib/cms/safe"
 
@@ -9,7 +10,7 @@ export type SitemapMeta = {
   skip: boolean
 }
 
-async function loadPublishedSitemapMeta(): Promise<Map<string, SitemapMeta>> {
+async function loadPublishedSitemapMeta(): Promise<Array<[string, SitemapMeta]>> {
   const payload = await getCMS()
   const map = new Map<string, SitemapMeta>()
 
@@ -22,7 +23,7 @@ async function loadPublishedSitemapMeta(): Promise<Map<string, SitemapMeta>> {
         limit: 200,
         page,
         depth: 0,
-        overrideAccess: true,
+        overrideAccess: false,
         pagination: true,
       })
       for (const doc of result.docs as unknown as RoutedContent["doc"][]) {
@@ -39,14 +40,15 @@ async function loadPublishedSitemapMeta(): Promise<Map<string, SitemapMeta>> {
     }
   }
 
-  return map
+  return [...map.entries()]
 }
 
 const cachedSitemapMeta = unstable_cache(loadPublishedSitemapMeta, ["cms-sitemap-meta"], {
-  revalidate: 3600,
+  revalidate: CMS_CACHE_REVALIDATE,
+  tags: [CMS_CACHE_TAG],
 })
 
 export function getPublishedSitemapMeta(): Promise<Map<string, SitemapMeta>> {
   if (!cmsConfigured()) return Promise.resolve(new Map())
-  return withCMS(() => cachedSitemapMeta(), new Map())
+  return withCMS(async () => new Map(await cachedSitemapMeta()), new Map())
 }

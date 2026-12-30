@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/thoracic-roller", cmsFallbackMetadata);
 }
 
-export default function ThoracicRollerPage() {
+function ThoracicRollerPageContent() {
   return (
     <VideoPage
       title="Thoracic Roller"
@@ -57,5 +58,15 @@ export default function ThoracicRollerPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ThoracicRollerPage() {
+  return (
+    <CMSRoute path="/thoracic-roller">
+      <ThoracicRollerPageContent />
+    </CMSRoute>
   );
 }

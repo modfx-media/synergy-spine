@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/use-your-head-video", cmsFallbackMetadata);
 }
 
-export default function UseYourHeadVideoPage() {
+function UseYourHeadVideoPageContent() {
   return (
     <VideoPage
       title="Use Your Head Video"
@@ -58,5 +59,15 @@ export default function UseYourHeadVideoPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function UseYourHeadVideoPage() {
+  return (
+    <CMSRoute path="/use-your-head-video">
+      <UseYourHeadVideoPageContent />
+    </CMSRoute>
   );
 }

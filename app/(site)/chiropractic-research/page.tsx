@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -120,7 +121,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/chiropractic-research", cmsFallbackMetadata);
 }
 
-export default function ChiropracticResearchPage() {
+function ChiropracticResearchPageContent() {
   return (
     <>
       <Header />
@@ -492,5 +493,15 @@ export default function ChiropracticResearchPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ChiropracticResearchPage() {
+  return (
+    <CMSRoute path="/chiropractic-research">
+      <ChiropracticResearchPageContent />
+    </CMSRoute>
   );
 }

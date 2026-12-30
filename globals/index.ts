@@ -1,5 +1,7 @@
 import type { GlobalConfig } from "payload"
 
+import { revalidateGlobal } from "@/collections/hooks"
+
 const globalVersions = {
   drafts: {
     schedulePublish: true,
@@ -17,6 +19,9 @@ export const Header: GlobalConfig = {
   label: "Header",
   access: { read: () => true },
   versions: globalVersions,
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
   fields: [
     { name: "announcement", type: "text" },
     { name: "phoneDisplay", type: "text" },
@@ -51,6 +56,9 @@ export const Footer: GlobalConfig = {
   label: "Footer",
   access: { read: () => true },
   versions: globalVersions,
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
   fields: [
     { name: "blurb", type: "textarea" },
     { name: "phoneDisplay", type: "text" },
@@ -69,6 +77,9 @@ export const SiteSettings: GlobalConfig = {
   label: "Site Settings",
   access: { read: () => true },
   versions: globalVersions,
+  hooks: {
+    afterChange: [revalidateGlobal],
+  },
   fields: [
     { name: "practiceName", type: "text" },
     { name: "phoneDisplay", type: "text" },

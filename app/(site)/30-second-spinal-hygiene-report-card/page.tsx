@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/30-second-spinal-hygiene-report-card", cmsFallbackMetadata);
 }
 
-export default function ReportCardPage() {
+function ReportCardPageContent() {
   return (
     <VideoPage
       title="30-Second Spinal Hygiene Report Card"
@@ -59,5 +60,15 @@ export default function ReportCardPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ReportCardPage() {
+  return (
+    <CMSRoute path="/30-second-spinal-hygiene-report-card">
+      <ReportCardPageContent />
+    </CMSRoute>
   );
 }

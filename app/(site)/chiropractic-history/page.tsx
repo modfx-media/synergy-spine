@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -132,7 +133,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/chiropractic-history", cmsFallbackMetadata);
 }
 
-export default function ChiropracticHistoryPage() {
+function ChiropracticHistoryPageContent() {
   return (
     <>
       <Header />
@@ -415,5 +416,15 @@ export default function ChiropracticHistoryPage() {
 
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function ChiropracticHistoryPage() {
+  return (
+    <CMSRoute path="/chiropractic-history">
+      <ChiropracticHistoryPageContent />
+    </CMSRoute>
   );
 }

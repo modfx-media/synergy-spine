@@ -18,7 +18,7 @@ import {
 } from "@/lib/seo/public-paths"
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const POSTS_PER_PAGE = 12
 
 type Entry = MetadataRoute.Sitemap[number]

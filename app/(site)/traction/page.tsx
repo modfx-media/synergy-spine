@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -67,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/traction", cmsFallbackMetadata);
 }
 
-export default function TractionPage() {
+function TractionPageContent() {
   return (
     <>
       <script
@@ -255,5 +256,15 @@ export default function TractionPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function TractionPage() {
+  return (
+    <CMSRoute path="/traction">
+      <TractionPageContent />
+    </CMSRoute>
   );
 }

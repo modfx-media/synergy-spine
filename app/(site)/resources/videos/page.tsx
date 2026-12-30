@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -104,7 +105,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/videos", cmsFallbackMetadata);
 }
 
-export default function VideosHubPage() {
+function VideosHubPageContent() {
   return (
     <>
       <Header />
@@ -362,5 +363,15 @@ export default function VideosHubPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function VideosHubPage() {
+  return (
+    <CMSRoute path="/resources/videos">
+      <VideosHubPageContent />
+    </CMSRoute>
   );
 }

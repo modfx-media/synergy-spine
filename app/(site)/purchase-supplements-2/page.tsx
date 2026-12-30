@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -72,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/purchase-supplements-2", cmsFallbackMetadata);
 }
 
-export default function PurchaseSupplementsPage() {
+function PurchaseSupplementsPageContent() {
   return (
     <>
       <Header />
@@ -255,5 +256,15 @@ export default function PurchaseSupplementsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function PurchaseSupplementsPage() {
+  return (
+    <CMSRoute path="/purchase-supplements-2">
+      <PurchaseSupplementsPageContent />
+    </CMSRoute>
   );
 }

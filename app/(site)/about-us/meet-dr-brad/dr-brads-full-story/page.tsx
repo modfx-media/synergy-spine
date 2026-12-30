@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Image from "next/image";
@@ -111,7 +112,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/about-us/meet-dr-brad/dr-brads-full-story", cmsFallbackMetadata);
 }
 
-export default function DrBradsFullStoryPage() {
+function DrBradsFullStoryPageContent() {
   return (
     <>
       <Header />
@@ -546,5 +547,15 @@ export default function DrBradsFullStoryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function DrBradsFullStoryPage() {
+  return (
+    <CMSRoute path="/about-us/meet-dr-brad/dr-brads-full-story">
+      <DrBradsFullStoryPageContent />
+    </CMSRoute>
   );
 }

@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/resources/get-notified", cmsFallbackMetadata);
 }
 
-export default function GetNotifiedPage() {
+function GetNotifiedPageContent() {
   return (
     <>
       <Header />
@@ -190,5 +191,15 @@ export default function GetNotifiedPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function GetNotifiedPage() {
+  return (
+    <CMSRoute path="/resources/get-notified">
+      <GetNotifiedPageContent />
+    </CMSRoute>
   );
 }

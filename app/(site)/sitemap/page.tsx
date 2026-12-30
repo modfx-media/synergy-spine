@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Reveal from "@/components/Reveal";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const CANONICAL = "https://synergyspineandnerve.com/sitemap/";
 
 const cmsFallbackMetadata: Metadata = {
@@ -402,7 +403,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/sitemap", cmsFallbackMetadata);
 }
 
-export default function SitemapPage() {
+function SitemapPageContent() {
   const totalPages =
     PAGE_GROUPS.reduce(
       (acc, g) =>
@@ -839,5 +840,13 @@ export default function SitemapPage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function SitemapPage() {
+  return (
+    <CMSRoute path="/sitemap">
+      <SitemapPageContent />
+    </CMSRoute>
   );
 }

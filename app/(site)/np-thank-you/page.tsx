@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/np-thank-you", cmsFallbackMetadata);
 }
 
-export default function NpThankYouPage() {
+function NpThankYouPageContent() {
   return (
     <>
       <Header />
@@ -202,5 +203,15 @@ export default function NpThankYouPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </>
+  );
+}
+
+export const revalidate = 3600;
+
+export default function NpThankYouPage() {
+  return (
+    <CMSRoute path="/np-thank-you">
+      <NpThankYouPageContent />
+    </CMSRoute>
   );
 }

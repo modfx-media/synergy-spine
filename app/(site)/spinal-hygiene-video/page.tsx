@@ -1,3 +1,4 @@
+import { CMSRoute } from "@/components/cms/CMSRoute";
 import type { Metadata } from "next";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import VideoPage from "@/components/VideoPage";
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withCMSMetadata("/spinal-hygiene-video", cmsFallbackMetadata);
 }
 
-export default function SpinalHygieneVideoPage() {
+function SpinalHygieneVideoPageContent() {
   return (
     <VideoPage
       title="Spinal Hygiene Video"
@@ -58,5 +59,15 @@ export default function SpinalHygieneVideoPage() {
         },
       ]}
     />
+  );
+}
+
+export const revalidate = 3600;
+
+export default function SpinalHygieneVideoPage() {
+  return (
+    <CMSRoute path="/spinal-hygiene-video">
+      <SpinalHygieneVideoPageContent />
+    </CMSRoute>
   );
 }
