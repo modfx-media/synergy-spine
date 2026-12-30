@@ -96,23 +96,6 @@ export default async function TestimonialsPage() {
     "@type": "Chiropractic",
     name: "Synergy Spine and Nerve Center",
     url: CANONICAL,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(meta.rating),
-      reviewCount: meta.reviewCount,
-      bestRating: "5",
-      worstRating: "1",
-    },
-    ...(visibleReviews.length > 0
-      ? {
-          review: visibleReviews.map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.name },
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-            reviewBody: r.quote,
-          })),
-        }
-      : {}),
   };
 
   return (
