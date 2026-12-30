@@ -24,7 +24,6 @@ import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { getCMSBlogPost, getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { cmsConfigured } from "@/lib/cms/queries";
-import { serveUncachedFallback } from "@/lib/cms/safe";
 import { SITE_ORIGIN } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -43,14 +42,13 @@ async function resolvePublishedPost(slug: string, draft: boolean) {
 
   try {
     const data = await getPublishedBlogPost(slug)
-    if (cmsError) {
-      if (!data) throw cmsError
-      // CMS failed; a compiled post can still render, but this HTML must not be stored.
-      await serveUncachedFallback(null)
-    }
+    // CMS failed; a compiled post can still render normally.
+    // If no compiled post exists either, rethrow so the page isn't cached as 404.
+    if (cmsError && !data) throw cmsError
     return { cms: null, data }
   } catch (error) {
     unstable_rethrow(error)
+    // Ranked lookup threw; prefer the CMS error when both failed.
     if (cmsError) throw cmsError
     throw error
   }
