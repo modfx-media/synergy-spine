@@ -66,10 +66,6 @@ const FAQS = [
     a: "When the driver is a compressed or irritated nerve root, or a mechanical entrapment, yes — that is core chiropractic and decompression work. When the driver is uncontrolled diabetes or a small-fiber medical neuropathy, we still exam the spine (it often adds to the load) and we do not pretend adjustments replace your endocrinologist.",
   },
   {
-    q: "Why did Google used to show this URL as a 404?",
-    a: "This page covers neuropathy care, including “neuropathy treatment near me” and “doctors who specialize in peripheral neuropathy near me.”",
-  },
-  {
     q: "Do Albuquerque patients come here for nerve pain?",
     a: "Regularly. Westside and North Valley drives are 15–25 minutes. If sitting that long lights up your legs, say so at the desk — we will not park you in a waiting-room chair for half an hour.",
   },
@@ -206,8 +202,7 @@ function NeuropathyPageContent() {
                 Related care
               </h2>
               <p className="mt-4 text-brand-textLight leading-relaxed">
-                Nerve pain is rarely a one-page problem. Use these if your
-                search was more specific:
+                Nerve pain is rarely a one-page problem. Related care:
               </p>
               <ul className="mt-6 space-y-2">
                 {[

@@ -70,19 +70,19 @@ function corridorCopy(city: CityCopy): { road: string; life: string; search: str
       return {
         road: `${city.name} is home base. Most patients are 5–12 minutes from 1453 Rio Rancho Blvd, Suite 2, including ${city.neighborhoods.slice(0, 3).join(", ")}.`,
         life: `Rio Rancho families, Intel-corridor commuters, and Enchanted Hills / Mariposa residents come in for posture, disc, and nerve care instead of driving into Albuquerque traffic.`,
-        search: `People here search “chiropractor rio rancho,” “chiropractor rio rancho nm,” and “best chiropractor rio rancho.”`,
+        search: ``,
       };
     case "westside":
       return {
         road: `From ${city.name} the drive is about ${city.driveMin} minutes via the Westside / Coors / Paseo corridors to Rio Rancho. Parking is on-site; you are not circling a downtown garage.`,
         life: `${city.name} patients often sit I-40 or the river crossing twice a day. That commute is a classic driver of disc, sciatica, and tech-neck cases we see every week.`,
-        search: `Nearby searches we also rank pages for include “chiropractor albuquerque,” “chiropractor albuquerque westside,” and “family chiropractor albuquerque.”`,
+        search: ``,
       };
     case "i25-north":
       return {
         road: `${city.name} sits on the I-25 / US-550 / Corrales Road grid. Plan on about ${city.driveMin} minutes to Suite 2, with landmarks like ${city.landmarks[0]}.`,
         life: `Village and North Valley patients from ${city.neighborhoods.slice(0, 2).join(" and ")} usually want a thorough exam, not a 6-minute “crack and go” chain visit.`,
-        search: `People nearby often look for a chiropractor in ${city.name}, Bernalillo, or Corrales.`,
+        search: ``,
       };
     case "east-mountains":
       return {
