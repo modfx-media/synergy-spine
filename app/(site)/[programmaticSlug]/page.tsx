@@ -632,7 +632,7 @@ async function ProgrammaticPageContent({ params }: RouteProps) {
             </div>
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
-                Local searches
+                Local care
               </p>
               <h2 className="section-title mt-3 text-2xl md:text-3xl text-brand-navyDark font-semibold">
                 Why {city.name} patients skip the walk-in mill
@@ -798,7 +798,7 @@ async function ProgrammaticPageContent({ params }: RouteProps) {
                   Spinal decompression Albuquerque patients can reach from nearby neighborhoods
                 </h2>
                 <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
-                  People searching “spinal decompression near me” in
+                  People looking for spinal decompression in
                   Albuquerque usually want a clinic they can reach without
                   guessing. Synergy Spine and Nerve Center is one Rio Rancho
                   office at 1453 Rio Rancho Blvd, Suite 2, Rio Rancho, NM

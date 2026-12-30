@@ -251,7 +251,7 @@ function AreaWeServePageContent() {
                         {c.name}
                       </span>
                       <span className="block text-[10px] uppercase tracking-[0.18em] font-bold text-brand-textLight mt-0.5">
-                        Local SEO page
+                        Local chiropractic care
                       </span>
                     </span>
                     <svg className="w-4 h-4 text-brand-textLight group-hover:text-brand-blue group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

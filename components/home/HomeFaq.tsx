@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: "Do you see Albuquerque, Corrales, and Bernalillo patients?",
-    a: "Yes. The office is at 1453 Rio Rancho Blvd, Suite 2 — about 15–25 minutes from Albuquerque’s Westside, 12 minutes from Corrales, and 15 minutes from Bernalillo. We publish dedicated pages for those communities so local searches can find the right service.",
+    a: "Yes. The office is at 1453 Rio Rancho Blvd, Suite 2 — about 15–25 minutes from Albuquerque’s Westside, 12 minutes from Corrales, and 15 minutes from Bernalillo. ",
   },
   {
     q: "Do you treat sciatica, disc herniation, and neuropathy without surgery?",
@@ -64,7 +64,7 @@ export default function HomeFaq() {
             Rio Rancho chiropractic FAQ
           </p>
           <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
-            What people searching “chiropractor Rio Rancho” ask us
+            What patients ask us
           </h2>
         </Reveal>
         <div className="mt-10 space-y-3">

@@ -373,7 +373,7 @@ export default function LocalSeoPage({
               </div>
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-blue">
-                  Services {cityName} searches for
+                  Services for {cityName}
                 </p>
                 <h2 className="section-title mt-3 text-2xl md:text-3xl text-brand-navyDark font-semibold">
                   Condition and service pages

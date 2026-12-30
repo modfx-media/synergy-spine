@@ -87,32 +87,32 @@ function corridorCopy(city: CityCopy): { road: string; life: string; search: str
     case "east-mountains":
       return {
         road: `East Mountain and Estancia Valley patients from ${city.name} typically take NM-14 or I-40, about ${city.driveMin} minutes. We keep first visits scheduled so the drive is worth it.`,
-        life: `Mountain commuting, winter roads, and ranch or remote-work days show up as low-back stiffness and headaches. We plan care around that calendar, not a city-clinic template.`,
-        search: `Related searches: “chiropractor edgewood,” “chiropractor cedar crest,” and spinal decompression for disc pain after long I-40 drives.`,
+        life: `Mountain commuting, winter roads, and ranch or remote-work days show up as low-back stiffness and headaches. We plan care around that calendar.`,
+        search: `We also help with spinal decompression for disc pain after long I-40 drives.`,
       };
     case "south-valley":
       return {
         road: `${city.name} is about ${city.driveMin} minutes north via I-25 / NM-47. Many Los Lunas, Belen, and Bosque Farms patients stack the visit with other metro errands.`,
         life: `South Valley and Valencia County work is often lifting, driving, or standing shifts. Sciatica, disc, and auto-accident care are the three most common reasons this corridor books.`,
-        search: `Pages also target “chiropractor los lunas,” “chiropractor belen,” and auto-accident chiropractic after I-25 collisions.`,
+        search: `We also help with auto-accident chiropractic care after I-25 collisions.`,
       };
     case "pueblo":
       return {
         road: `Patients from ${city.name} (${city.county}) drive about ${city.driveMin} minutes. We keep hours on Monday–Thursday so the trip can sit on a weekday, not a weekend scramble.`,
         life: `We treat ${city.name} families with the same exam we use in Rio Rancho: history, Spinal Health Assessment, and an honest yes/no on whether chiropractic is the right tool.`,
-        search: `People looking from this area still type “chiropractor rio rancho” and “chiropractor near me” more than the pueblo name. This page exists so Google can connect ${city.name} to that care.`,
+        search: ``,
       };
     case "jemez":
       return {
         road: `The Jemez / US-550 corridor from ${city.name} is roughly ${city.driveMin} minutes. If you are coming from near ${city.landmarks[0]}, call ahead so we hold a slot that matches the drive.`,
         life: `Mountain work, weekend sports, and long 550 sits produce the neck and low-back patterns we treat with adjustments, decompression when indicated, and home spinal hygiene.`,
-        search: `Useful queries: “chiropractor san ysidro,” sports injury care, and auto-accident evaluation after US-550 crashes.`,
+        search: `We also help with sports injury care and auto-accident evaluation after US-550 crashes.`,
       };
     default:
       return {
         road: `${city.name} is about ${city.driveMin} minutes from our Rio Rancho office in ${city.county}.`,
         life: `Patients from ${city.neighborhoods.slice(0, 2).join(" and ") || city.name} come in when pain starts interrupting work, sleep, or driving.`,
-        search: `We also publish pages for chiropractor Rio Rancho, Albuquerque, Corrales, and Bernalillo.`,
+        search: ``,
       };
   }
 }
@@ -166,28 +166,28 @@ function examStory(service: ServiceCopy, city: CityCopy): string {
 }
 
 function vsChainClinics(city: CityCopy): string {
-  return `People searching “chiropractor ${city.name.toLowerCase()},” “chiropractor near me,” and “walk-in chiropractor Albuquerque” often land on franchise clinics that sell memberships before they exam. Synergy is the opposite: 20+ years in Rio Rancho, Monday–Thursday hours, no contracts, and a written plan. We are not a Gonstead-only office and we are not a walk-in mill. If you want that model, we will tell you rather than pretend. ${city.name} patients who switch to us usually want an answer on disc vs. nerve vs. joint — and a drive they can plan (${city.driveMin === 0 ? "you are already in town" : `about ${city.driveMin} minutes`}).`;
+  return `People comparing chiropractors often land on franchise clinics that sell memberships before they exam. Synergy is the opposite: 20+ years in Rio Rancho, Monday–Thursday hours, no contracts, and a written plan. We are not a Gonstead-only office and we are not a walk-in mill. If you want that model, we will tell you rather than pretend. ${city.name} patients who switch to us usually want an answer on disc vs. nerve vs. joint — and a drive they can plan (${city.driveMin === 0 ? "you are already in town" : `about ${city.driveMin} minutes`}).`;
 }
 
 function searchIntentCopy(service: ServiceCopy, city: CityCopy): string {
   const n = city.name;
   switch (service.slug) {
     case "chiropractor":
-      return `Google still sends most local clicks to map-pack names (Absolute, Lundgren, CareMore/Lifetime). This page exists so “chiropractor ${n.toLowerCase()},” “chiropractor ${n.toLowerCase()} nm,” “best chiropractor ${n.toLowerCase()},” and “family chiropractor albuquerque” have a real Rio Rancho clinic behind them — with our address, hours, and a phone you can call: (505) 891-2280.`;
+      return `Synergy Spine and Nerve Center is a real Rio Rancho clinic, with our address, hours, and a phone you can call: (505) 891-2280.`;
     case "spinal-decompression":
-      return `${n} searches for non-surgical disc care overlap “spinal decompression,” “herniated disc treatment,” and “sciatica.” We only decompress when exam and (when needed) imaging say the disc is the driver.`;
+      return `We only decompress when exam and (when needed) imaging say the disc is the driver.`;
     case "sciatica-relief":
-      return `“Sciatica ${n.toLowerCase()}” and “leg pain after sitting” are the queries this page answers. True sciatica is a nerve-root pattern, not every ache down the thigh.`;
+      return `True sciatica is a nerve-root pattern, not every ache down the thigh.`;
     case "auto-accident-chiropractor":
-      return `After crashes on I-25, US-550, Coors, or Rio Rancho Blvd, people search “auto accident chiropractor ${n.toLowerCase()}.” New Mexico PIP / med-pay often covers the exam. Document within 72 hours when you can.`;
+      return `After crashes on I-25, US-550, Coors, or Rio Rancho Blvd, an exam can document the injury. New Mexico PIP / med-pay often covers the exam. Document within 72 hours when you can.`;
     case "pediatric-chiropractor":
-      return `Parents type “pediatric chiropractor albuquerque” and “chiropractor for kids ${n.toLowerCase()}.” We scale force to the child. We do not treat non-musculoskeletal disease with adjustments.`;
+      return `We scale force to the child. We do not treat non-musculoskeletal disease with adjustments.`;
     case "prenatal-chiropractor":
-      return `“Prenatal chiropractor albuquerque” is a competitor keyword we actually serve from Rio Rancho: SI pain, pregnancy sciatica, round-ligament discomfort, coordinated with your OB.`;
+      return `Prenatal chiropractic care from our Rio Rancho clinic includes SI pain, pregnancy sciatica, round-ligament discomfort, coordinated with your OB.`;
     case "sports-injury-chiropractor":
-      return `“Sports chiropractor albuquerque” and weekend-warrior searches from ${n} map to return-to-play criteria, not a membership.`;
+      return `Sports injury care for ${n} patients follows return-to-play criteria, not a membership.`;
     default:
-      return `Related searches we match from ${n}: chiropractor Rio Rancho, chiropractor Albuquerque, spinal decompression, sciatica, and auto-accident care. Call (505) 891-2280 if you are unsure which page is yours.`;
+      return `We offer chiropractic care, spinal decompression, sciatica care, and auto-accident care. Call (505) 891-2280 if you are unsure which service fits.`;
   }
 }
 
@@ -316,7 +316,7 @@ export function buildEnrichedCopy(service: ServiceCopy, city: CityCopy) {
       ? "right here in Rio Rancho"
       : `about ${city.driveMin} minutes from ${city.name}`;
 
-  const intro = `${city.blurb} If you are searching for ${service.short} near ${city.name}, NM (${city.zip}), Synergy Spine and Nerve Center is ${driveLabel}. We serve ${neighborhoods || city.name} from 1453 Rio Rancho Blvd, Suite 2 — not a pop-up franchise. ${corridor.search} Patients comparing Absolute, Lundgren, CareMore, Lifetime, or The Joint still need a clinic that exams before it sells a plan. That is this office.`;
+  const intro = `${city.blurb} If you are looking for ${service.short} near ${city.name}, NM (${city.zip}), Synergy Spine and Nerve Center is ${driveLabel}. We serve ${neighborhoods || city.name} from 1453 Rio Rancho Blvd, Suite 2 — not a pop-up franchise. ${corridor.search} Patients comparing Absolute, Lundgren, CareMore, Lifetime, or The Joint still need a clinic that exams before it sells a plan. That is this office.`;
 
   const commute = corridor.road;
   const lifestyle = corridor.life;
