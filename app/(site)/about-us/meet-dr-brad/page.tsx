@@ -35,37 +35,34 @@ const cmsFallbackMetadata: Metadata = {
 
 const personSchema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Chiropractic", "MedicalClinic", "LocalBusiness"],
-      "@id": "https://synergyspineandnerve.com/#practice",
-      name: "Synergy Spine and Nerve Center",
-      url: "https://synergyspineandnerve.com/",
-      telephone: "+1-505-891-2280",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1453 Rio Rancho Blvd, Suite 2",
-        addressLocality: "Rio Rancho",
-        addressRegion: "NM",
-        postalCode: "87124",
-        addressCountry: "US",
-      },
+  "@type": "Person",
+  name: "Dr. Brad Fackrell",
+  honorificSuffix: "D.C.",
+  jobTitle: "Owner, Founder & Chiropractor",
+  description:
+    "Doctor of Chiropractic, owner, founder, and chiropractor at Synergy Spine and Nerve Center. Family and pediatric care. Spinal correction specialist.",
+  image: `https://synergyspineandnerve.com${PORTRAIT_IMAGE}`,
+  url: CANONICAL,
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "Doctor of Chiropractic",
+    name: "Doctor of Chiropractic",
+  },
+  worksFor: {
+    "@type": "MedicalBusiness",
+    "@id": "https://synergyspineandnerve.com/#practice",
+    name: "Synergy Spine and Nerve Center",
+    url: "https://synergyspineandnerve.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1453 Rio Rancho Blvd, Suite 2",
+      addressLocality: "Rio Rancho",
+      addressRegion: "NM",
+      postalCode: "87124",
+      addressCountry: "US",
     },
-    {
-      "@type": "Person",
-      "@id": `${CANONICAL}#person`,
-      name: "Dr. Brad Fackrell",
-      honorificSuffix: "D.C.",
-      jobTitle: "Owner, Founder & Chiropractor",
-      image: `https://synergyspineandnerve.com${PORTRAIT_IMAGE}`,
-      url: CANONICAL,
-      worksFor: { "@id": "https://synergyspineandnerve.com/#practice" },
-      hasCredential: {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "Doctor of Chiropractic",
-      },
-    },
-  ],
+    telephone: "+1-505-891-2280",
+  },
 };
 
 const FACTS = [

@@ -67,11 +67,11 @@ export const PAGES: Record<string, PageCopy> = {
       },
       {
         "q": "Do I need an MRI first?",
-        "a": "Not always. If your exam shows nerve signs, an MRI can confirm a disc problem and rule out things the table should not treat. We will tell you if we think you need one and coordinate with your doctor."
+        "a": "Not always. If your exam shows nerve signs, an MRI can confirm a disc problem and rule out things the table should not treat. We will tell you if we think you need one and coordinate with your doctor. A bulge or herniation on an old report still needs that exam before spinal decompression in Albuquerque is offered."
       },
       {
         "q": "How far is the office from the Westside?",
-        "a": "From Paradise Hills it is about 8 minutes, from Ventana Ranch about 14 and from Taylor Ranch about 17, in light traffic. Rush hour on the Alameda and Paseo del Norte bridges adds time, so we can hold earlier or later slots."
+        "a": "From Paradise Hills it is about 8 minutes, from Ventana Ranch about 14 and from Taylor Ranch about 17, in light traffic. Rush hour on the Alameda and Paseo del Norte bridges adds time, so we can hold earlier or later slots. Spinal decompression in Albuquerque is offered at this one Rio Rancho office, 1453 Rio Rancho Blvd, Suite 2."
       },
       {
         "q": "Is decompression the same as an inversion table?",

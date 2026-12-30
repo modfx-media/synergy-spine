@@ -401,7 +401,7 @@ export default function LocalSeoPage({
                       href="/spinal-decompression-albuquerque-nm/"
                       className="font-semibold text-brand-blue hover:underline"
                     >
-                      spinal decompression for Albuquerque patients
+                      spinal decompression in Albuquerque
                     </Link>
                     .
                   </p>

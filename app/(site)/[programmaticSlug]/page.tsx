@@ -726,7 +726,7 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                   Disc care
                 </p>
                 <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
-                  Herniated disc treatment with spinal decompression
+                  Spinal decompression in Albuquerque for a herniated disc
                 </h2>
                 <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
                   A herniated disc means the inner material has pushed through
@@ -765,7 +765,7 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                   Disc care
                 </p>
                 <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
-                  Bulging disc treatment for Albuquerque patients
+                  Spinal decompression in Albuquerque for a bulging disc
                 </h2>
                 <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
                   A bulging disc is a broader outward push of the disc. It has
@@ -794,7 +794,7 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                   Near me
                 </p>
                 <h2 className="section-title mt-3 text-2xl md:text-4xl text-brand-navyDark font-semibold leading-tight">
-                  Spinal decompression near me in Albuquerque
+                  Spinal decompression Albuquerque patients can reach from nearby neighborhoods
                 </h2>
                 <p className="mt-5 text-base md:text-lg text-brand-text leading-relaxed">
                   People searching “spinal decompression near me” in
@@ -949,7 +949,7 @@ export default async function ProgrammaticPage({ params }: RouteProps) {
                       href="/spinal-decompression-albuquerque-nm/"
                       className="font-semibold text-brand-blue hover:underline"
                     >
-                      spinal decompression for Albuquerque patients
+                      spinal decompression in Albuquerque
                     </Link>
                     .
                   </p>
