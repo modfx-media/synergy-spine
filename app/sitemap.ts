@@ -5,7 +5,6 @@ import { SERVICES } from "@/lib/programmatic/services"
 import { CHIROPRACTIC_SERVICES, MASSAGE_SERVICES } from "@/lib/services-catalog"
 import { getSiteBlogPostsStrict } from "@/lib/cms/published-posts"
 import { getPublishedSitemapMeta, type SitemapMeta } from "@/lib/cms/sitemap"
-import { isProductionBuild } from "@/lib/cms/safe"
 import { normalizePath, publicPath } from "@/lib/cms/paths"
 import { SITE_ORIGIN as BASE_URL } from "@/lib/site"
 import {
@@ -23,6 +22,11 @@ export const revalidate = 3600;
 const POSTS_PER_PAGE = 12
 
 type Entry = MetadataRoute.Sitemap[number]
+
+// Module-level last-good copies kept by the server instance from the last
+// successful read (including at build time). On failure we fall back to these.
+let lastGoodListing: typeof POSTS | null = null
+let lastGoodCmsMeta: Map<string, SitemapMeta> | null = null
 
 function buildEntries(paths: string[], priority: number, lastModified: Date): Entry[] {
   return paths.map((path) => ({
@@ -136,15 +140,34 @@ function buildSitemap(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  try {
-    const listing = await getSiteBlogPostsStrict()
-    const cms = await getPublishedSitemapMeta()
-    return buildSitemap(listing.length ? listing : POSTS, cms)
-  } catch (error) {
-    console.error("[sitemap] strict read failed", error)
-    // Build may finish with the designed URL list. Runtime throws so Next keeps
-    // the previous sitemap instead of caching one that dropped CMS URLs or rules.
-    if (isProductionBuild()) return buildSitemap(POSTS, new Map())
-    throw error
+  // Read listing and CMS meta independently so one failing does not discard the other.
+  let listing: typeof POSTS | null = null
+  let cms: Map<string, SitemapMeta> | null = null
+
+  const [listingResult, cmsResult] = await Promise.allSettled([
+    getSiteBlogPostsStrict(),
+    getPublishedSitemapMeta(),
+  ])
+
+  if (listingResult.status === "fulfilled") {
+    listing = listingResult.value
+    lastGoodListing = listing.length ? listing : POSTS
+  } else {
+    console.error("[sitemap] strict read failed", listingResult.reason)
   }
+
+  if (cmsResult.status === "fulfilled") {
+    cms = cmsResult.value
+    lastGoodCmsMeta = cms
+  } else {
+    console.error("[sitemap] CMS sitemap meta failed", cmsResult.reason)
+  }
+
+  // Resolve listing: live result → last-good → static POSTS
+  const resolvedListing = listing?.length ? listing : (lastGoodListing ?? POSTS)
+
+  // Resolve CMS meta: live result → last-good → empty map
+  const resolvedCms = cms ?? lastGoodCmsMeta ?? new Map<string, SitemapMeta>()
+
+  return buildSitemap(resolvedListing, resolvedCms)
 }

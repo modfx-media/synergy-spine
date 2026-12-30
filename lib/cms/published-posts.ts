@@ -7,7 +7,7 @@ import type { Post } from "@/payload-types"
 import { cmsArticleFromDoc, mergeBlogPosts, type CmsArticle } from "@/lib/cms/blog-index"
 import { CMS_CACHE_REVALIDATE, CMS_CACHE_TAG } from "@/lib/cms/cache"
 import { cmsConfigured, getCMS } from "@/lib/cms/queries"
-import { serveUncachedFallback, withCMS } from "@/lib/cms/safe"
+import { withCMS } from "@/lib/cms/safe"
 import type { BlogPost } from "@/lib/blog-posts"
 import { isLivePublishDay } from "@/lib/ranked/html-to-post"
 import { getLocalBlogPosts } from "@/lib/ranked/local-posts"
@@ -249,14 +249,13 @@ export const getSiteBlogPosts = cache(async (): Promise<BlogPost[]> => {
     const local = toBlogPosts(
       getLocalBlogPosts().filter((post) => isLivePublishDay(post.publishDate)),
     )
-    if (!cmsConfigured()) return serveUncachedFallback(local)
-    const listing = await withCMS(async () => {
+    if (!cmsConfigured()) return local
+    return withCMS(async () => {
       const cmsPosts = (await cachedPublishedCMSArticles()).filter((article) =>
         isLivePublishDay(article.isoDate),
       )
       return mergeBlogPosts(local, cmsPosts)
     }, local)
-    return serveUncachedFallback(listing)
   }
   if (!cmsConfigured()) return fallback
   return withCMS(async () => {
