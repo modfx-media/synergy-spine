@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { draftMode } from "next/headers";
-import { notFound, unstable_rethrow } from "next/navigation";
+import { notFound, permanentRedirect, unstable_rethrow } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -24,6 +24,7 @@ import GoogleFavoritesButton from "@/components/GoogleFavoritesButton";
 import { withCMSMetadata } from "@/lib/cms/metadata";
 import { getCMSBlogPost, getSiteBlogPosts } from "@/lib/cms/published-posts";
 import { cmsConfigured } from "@/lib/cms/queries";
+import { canonicalBlogSlug } from "@/lib/blog-duplicate-redirects";
 import { SITE_ORIGIN } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -65,6 +66,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const canonical = canonicalBlogSlug(slug);
+  if (canonical) permanentRedirect(`/blog/${canonical}/`);
   const draft = cmsConfigured() ? (await draftMode()).isEnabled : false;
   const { cms, data } = await resolvePublishedPost(slug, draft);
   if (!cms && !data) {
@@ -103,6 +106,8 @@ async function BlogPostPageContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const canonical = canonicalBlogSlug(slug);
+  if (canonical) permanentRedirect(`/blog/${canonical}/`);
   const draft = cmsConfigured() ? (await draftMode()).isEnabled : false;
   const { cms, data } = await resolvePublishedPost(slug, draft);
   if (!cms && !data) notFound();
@@ -357,6 +362,8 @@ async function BlogPostPageContent({
 
 export default async function BlogPostPage(props: Parameters<typeof BlogPostPageContent>[0]) {
   const { slug } = await props.params;
+  const canonical = canonicalBlogSlug(slug);
+  if (canonical) permanentRedirect(`/blog/${canonical}/`);
   return (
     <CMSRoute path={`/blog/${slug}`}>
       <BlogPostPageContent {...props} />

@@ -1,5 +1,6 @@
 import type { BlogCategory, BlogPost } from "@/lib/blog-posts"
 import { CATEGORIES } from "@/lib/blog-posts"
+import { isRedirectedBlogSlug } from "@/lib/blog-duplicate-redirects"
 import { normalizePath } from "@/lib/cms/paths"
 import { DEFAULT_COVER } from "@/lib/ranked/config"
 import { calendarDay } from "@/lib/ranked/html-to-post"
@@ -186,18 +187,18 @@ function ownImage(url: string | null | undefined): string | null {
 export function mergeBlogPosts(fallback: BlogPost[], cmsPosts: BlogPost[]): BlogPost[] {
   const cmsBySlug = new Map<string, BlogPost>()
   for (const post of cmsPosts) {
-    if (post.slug) cmsBySlug.set(post.slug, post)
+    if (post.slug && !isRedirectedBlogSlug(post.slug)) cmsBySlug.set(post.slug, post)
   }
   const seen = new Set<string>()
   const merged: BlogPost[] = []
   for (const post of fallback) {
-    if (!post.slug || seen.has(post.slug)) continue
+    if (!post.slug || seen.has(post.slug) || isRedirectedBlogSlug(post.slug)) continue
     seen.add(post.slug)
     const image = ownImage(post.featureImage) || ownImage(cmsBySlug.get(post.slug)?.featureImage)
     merged.push(image && image !== post.featureImage ? { ...post, featureImage: image } : post)
   }
   for (const post of cmsPosts) {
-    if (!post.slug || seen.has(post.slug)) continue
+    if (!post.slug || seen.has(post.slug) || isRedirectedBlogSlug(post.slug)) continue
     seen.add(post.slug)
     merged.push(post)
   }

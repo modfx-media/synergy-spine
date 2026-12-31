@@ -1,11 +1,14 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
+import { blogDuplicateRedirects } from "./lib/blog-duplicate-redirects";
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      ...blogDuplicateRedirects(),
       {
         source: "/other-videos",
         destination: "/resources/videos/other-videos/",
