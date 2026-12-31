@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
+import { canonicalBlogPath } from "@/lib/blog-duplicate-redirects"
 import { redirectProductionVercelHost } from "@/lib/vercelHostRedirect"
 
 function isPayloadPath(pathname: string): boolean {
@@ -23,6 +24,13 @@ export function proxy(request: NextRequest) {
   if (hostRedirect) return hostRedirect
 
   const { pathname } = request.nextUrl
+
+  const canonicalBlog = canonicalBlogPath(pathname)
+  if (canonicalBlog) {
+    const url = new URL(canonicalBlog, request.url)
+    url.search = request.nextUrl.search
+    return NextResponse.redirect(url, 308)
+  }
 
   if (isPublicPage(pathname) && pathname !== "/" && !pathname.endsWith("/")) {
     // request.nextUrl.clone() re-normalizes the pathname on serialize, silently

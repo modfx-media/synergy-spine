@@ -3,6 +3,7 @@ import { CATEGORIES, categorySlug, POSTS } from "@/lib/blog-posts"
 import { CITIES } from "@/lib/programmatic/cities"
 import { SERVICES } from "@/lib/programmatic/services"
 import { CHIROPRACTIC_SERVICES, MASSAGE_SERVICES } from "@/lib/services-catalog"
+import { canonicalBlogPath, isRedirectedBlogSlug } from "@/lib/blog-duplicate-redirects"
 import { getSiteBlogPostsStrict } from "@/lib/cms/published-posts"
 import { getPublishedSitemapMeta, type SitemapMeta } from "@/lib/cms/sitemap"
 import { normalizePath, publicPath } from "@/lib/cms/paths"
@@ -43,12 +44,14 @@ function buildSitemap(
 ): MetadataRoute.Sitemap {
   const lastModified = new Date()
 
-  const blogPostEntries: Entry[] = listing.map((p) => ({
-    url: `${BASE_URL}/blog/${p.slug}/`,
-    lastModified: new Date(p.isoDate),
-    changeFrequency: "weekly",
-    priority: 0.5,
-  }))
+  const blogPostEntries: Entry[] = listing
+    .filter((p) => !isRedirectedBlogSlug(p.slug))
+    .map((p) => ({
+      url: `${BASE_URL}/blog/${p.slug}/`,
+      lastModified: new Date(p.isoDate),
+      changeFrequency: "weekly",
+      priority: 0.5,
+    }))
 
   const categoryEntries: Entry[] = CATEGORIES.map((c) => ({
     url: `${BASE_URL}/category/${categorySlug(c)}/`,
@@ -126,7 +129,7 @@ function buildSitemap(
   })
 
   for (const [path, row] of cms) {
-    if (row.skip || known.has(path)) continue
+    if (row.skip || known.has(path) || canonicalBlogPath(path)) continue
     const updated = row.updatedAt ? new Date(row.updatedAt) : lastModified
     filtered.push({
       url: `${BASE_URL}${publicPath(path)}`,
